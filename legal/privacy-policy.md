@@ -1,6 +1,6 @@
 # Ojana: Privacy policy
 
-_Effective December 15, 2026_
+_Effective December 18, 2026_
 
 ## In short
 
