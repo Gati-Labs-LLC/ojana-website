@@ -64,7 +64,7 @@ def page(filename, title, description, body):
     <div class="top">
       <div>
         <a class="wordmark" href="/"><img src="/assets/apple-touch-icon.png" alt="" width="34" height="34">{APP}</a>
-        <p class="say">Know how you're doing.<br>Get a day that fits.</p>
+        <p class="say">Do your best work<br>at your best hours.</p>
       </div>
       <div>
         <h3>Help</h3>
@@ -159,13 +159,13 @@ home = f"""<section class="sky hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <span class="label">{APP}, for iPhone and Apple Watch</span>
-      <h1>Know how you're doing. <em>Get a day that fits.</em></h1>
-      <p class="lede">{APP} reads your body, your mind and your calendar. Each morning it shows a few clear takeaways, then plans a workday that gets your best work done and still leaves you well.</p>
+      <h1>Do your best work <em>at your best hours.</em></h1>
+      <p class="lede">{APP} reads how your body recovered overnight, then plans your workday around your energy: hard thinking when you're sharpest, breaks before you fade, and a time to stop. Better workdays, not longer ones.</p>
       <div class="from"><span class="gem" aria-hidden="true"></span><span><small>Today</small>You're well rested. Your body recovered and your mind's been calmer. Save hard thinking for your Deep Work, 4:00 to 5:30 PM.</span></div>
       <div class="buttons">{cta}<a class="btn line" href="#how">See how it works</a></div>
       <div class="facts"><span>{facts_first}</span><span>iPhone and Apple Watch</span><span>No account</span></div>
     </div>
-    <div class="devices" role="img" aria-label="{APP}'s Today screen at night and by day: you're well rested, with tiles for sleep, recovery, fitness and mind">
+    <div class="devices" role="img" aria-label="{APP}'s Today screen at night and by day: you're well rested, save hard thinking for your Deep Work, with tiles for sleep, recovery, fitness and mind">
       <div class="phone back"><img src="/assets/screen-today-day.jpg" alt="" width="552" height="1200"></div>
       <div class="phone front"><img src="/assets/screen-today-night.jpg" alt="" width="552" height="1200"><span class="island" aria-hidden="true"></span></div>
     </div>
@@ -180,11 +180,11 @@ home = f"""<section class="sky hero">
 </section>
 <section id="how">
   <div class="wrap">
-    <div class="center stack"><span class="label">How it works</span><h2>A clear read, then a day that fits.</h2><p class="lede">The takeaway is why you open it. The plan is why you keep it.</p></div>
+    <div class="center stack"><span class="label">How it works</span><h2>Your body sets the plan.</h2><p class="lede">A clear read each morning, a workday shaped around your energy, and habits that add up.</p></div>
     <div class="grid">
-      <div><h3>{APP} reads your night.</h3><p>Sleep, heart rate, heart rate variability and cardio fitness from Apple Health, each set against your own baseline from the weeks before. You're only ever compared with yourself.</p></div>
-      <div><h3>Today shows how you're doing.</h3><p>One sentence, then four tiles: Sleep, Recovery, Fitness and Mind. Recovery comes as a colour, and estimates are always marked as estimates.</p><div class="chips"><span class="chip green">Green</span><span class="chip yellow">Yellow</span><span class="chip red">Red</span></div></div>
-      <div><h3>Plan fits your workday.</h3><p>Deep work in your best hours, breaks after long runs of meetings, a time to stop and tonight's bedtime, around the calendar you already have. {APP} never moves your meetings without your tap.</p></div>
+      <div><h3>Know how you recovered.</h3><p>Sleep, recovery, fitness and stress from Apple Health, each set against your own baseline. Recovery comes as a colour, so you know in a glance how hard today can be.</p><div class="chips"><span class="chip green">Green</span><span class="chip yellow">Yellow</span><span class="chip red">Red</span></div></div>
+      <div><h3>Spend your energy well.</h3><p>Plan puts deep work in your sharpest hours, a break after a long run of meetings and a time to stop, around the calendar you already have. On a short night, the day gets lighter. {APP} never moves a meeting without your tap.</p></div>
+      <div><h3>Build habits that hold.</h3><p>A steady bedtime set from tomorrow's first meeting, a two-minute reset when stress shows, and check-ins set beside your days. "Did it help?" shows what a change you try for two weeks did for you.</p></div>
     </div>
   </div>
 </section>
@@ -234,7 +234,7 @@ home = f"""<section class="sky hero">
 </section>
 <section class="sky closing center">
   <div class="wrap stack">
-    <h2>Have a day <em>that fits.</em></h2>
+    <h2>Better workdays, <em>not longer ones.</em></h2>
     <p class="lede">{closing_line}</p>
     <div class="buttons">{cta}</div>
   </div>
@@ -262,7 +262,7 @@ support = page_head("Support", "We're glad to help.", "Write to us any time.") +
 not_found = page_head("Page not found", "This page isn't here.", 'The link may be old. <a href="/">Go to the home page</a>.')
 
 pages = {
-    "index.html": (f"{APP}: know how you're doing, get a day that fits", f"{APP} reads your sleep, recovery, fitness, mind and calendar, then plans a workday that gets your best work done and still leaves you well. For iPhone and Apple Watch.", home),
+    "index.html": (f"{APP}: do your best work at your best hours", f"{APP} reads how your body recovered, then plans your workday around your energy: deep work when you're sharpest, breaks before you fade, and a time to stop. For iPhone and Apple Watch.", home),
     "privacy.html": (f"{APP}: Privacy policy", f"What {APP} reads, keeps and shares. No account, no server, no advertising.", legal_page("privacy-policy.md", "Privacy")),
     "terms.html": (f"{APP}: Terms", f"{APP} uses Apple's Standard End User License Agreement, with a few short terms. Made by {MAKER}.", legal_page("terms-of-use.md", "Terms")),
     "support.html": (f"{APP}: Support", f"Help with {APP}, and how to contact us.", support),
