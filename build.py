@@ -1,0 +1,273 @@
+"""Builds every page of ojana.app: index, privacy, terms, support and 404.
+
+privacy.html and terms.html come from legal/privacy-policy.md and legal/terms-of-use.md, which are copies of
+Legal/ in the app's repository (the words inside the app, from OjanaCore/Legal.swift). When those change in the
+app, copy them here and run:
+
+    python3 build.py
+
+The app's name, domain, email and beta link live in the lines below, so a change is quick.
+"""
+import hashlib
+import html
+import pathlib
+import re
+
+APP = "Ojana"
+DOMAIN = "ojana.app"
+MAKER = "Gati Labs LLC"
+EMAIL = "support@gati-labs.com"  # the address the app and its privacy policy give (Brand.supportEmail)
+BETA = ""  # TestFlight public link once there is one; empty shows "Coming soon" instead of Join the beta
+
+root = pathlib.Path(__file__).resolve().parent
+# The stylesheet link carries a short fingerprint of style.css, so a browser never shows a new page with an old, cached stylesheet.
+STYLE_VERSION = hashlib.sha256((root / "style.css").read_bytes()).hexdigest()[:8]
+NAV = [("/#how", "How it works"), ("/#research", "Research"), ("/support.html", "Support"), ("/privacy.html", "Privacy"), ("/terms.html", "Terms")]
+
+# Ojana's lotus line: one fine gold line that breaks for a lotus bud (LotusDivider in Ojana/Design/LotusInk.swift).
+LOTUS = """<svg class="lotus" viewBox="0 0 600 26" aria-hidden="true" focusable="false"><path d="M42 13H274M326 13H558" /><circle cx="280" cy="13" r="1.2" /><circle cx="320" cy="13" r="1.2" /><g transform="translate(300 19)"><path d="M0 0C-5 -4 -4 -12 0 -17C4 -12 5 -4 0 0M-1 0C-8 -1 -11 -6 -11 -11C-7 -10 -3 -7 -1 -3M1 0C8 -1 11 -6 11 -11C7 -10 3 -7 1 -3" /></g></svg>"""
+
+
+def page(filename, title, description, body):
+    nav = "".join(
+        f'<a href="{href}"{" aria-current=\"page\"" if href == "/" + filename else ""}>{label}</a>'
+        for href, label in NAV
+    )
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0D0B2A">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(description)}">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(description)}">
+<meta property="og:image" content="https://{DOMAIN}/assets/apple-touch-icon.png">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css?v={STYLE_VERSION}">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="wordmark" href="/"><img src="/assets/apple-touch-icon.png" alt="" width="34" height="34">{APP}</a>
+    <nav aria-label="Main">{nav}</nav>
+  </div>
+</header>
+<main>
+{body}
+</main>
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="wordmark" href="/"><img src="/assets/apple-touch-icon.png" alt="" width="34" height="34">{APP}</a>
+        <p class="say">Know how you're doing.<br>Get a day that fits.</p>
+      </div>
+      <div>
+        <h3>Help</h3>
+        <ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="/support.html">Support</a></li></ul>
+      </div>
+      <div>
+        <h3>{APP}</h3>
+        <ul><li><a href="/privacy.html">Privacy policy</a> · <a href="/terms.html">Terms</a></li><li><a href="/privacy.html#consumer-health-data">Consumer health data</a></li><li>Made by <a href="https://gati-labs.com">{MAKER}</a></li></ul>
+      </div>
+    </div>
+    <div class="legal">
+      <p>© 2026 {MAKER}. All rights reserved.</p>
+      <p>Apple, iPhone, Apple Watch and Apple Health are trademarks of Apple Inc. {APP} is for everyday wellbeing. It isn't a medical device and isn't medical advice.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
+"""
+
+
+def inline(text):
+    """Escapes text, then turns bare web and email addresses into links."""
+    text = html.escape(text, quote=False)
+    text = re.sub(r"(https://[^\s<]+?)([.)]?)(?=[\s,;)]|$)", r'<a href="\1">\1</a>\2', text)
+    text = re.sub(r"\b([\w.+-]+@[\w-]+\.[\w.-]*\w)", r'<a href="mailto:\1">\1</a>', text)
+    return text
+
+
+def markdown_to_html(md):
+    """The small part of Markdown the policy and terms use: headings, italic lines, bullets, paragraphs."""
+    out = []
+    for block in md.strip().split("\n\n"):
+        block = block.strip()
+        if block.startswith("# "):
+            out.append(f"<h1>{inline(block[2:])}</h1>")
+        elif block.startswith("## "):
+            heading = block[3:]
+            anchor = re.sub(r"[^a-z0-9]+", "-", heading.lower()).strip("-")
+            out.append(f'<h2 id="{anchor}">{inline(heading)}</h2>')
+        elif re.fullmatch(r"_.*_", block, flags=re.S):
+            out.append(f'<p class="status">{inline(block[1:-1])}</p>')
+        elif block.startswith("- "):
+            items = "".join(f"<li>{inline(line[2:])}</li>" for line in block.split("\n") if line.startswith("- "))
+            out.append(f"<ul>{items}</ul>")
+        else:
+            out.append(f"<p>{inline(block)}</p>")
+    return "\n".join(out)
+
+
+def page_head(label, title, lede):
+    return f"""<section class="sky page-hero"><div class="narrow"><span class="label">{label}</span><h1>{title}</h1>{f'<p class="lede">{lede}</p>' if lede else ''}</div></section>"""
+
+
+def legal_page(source, label):
+    text = (root / "legal" / source).read_text(encoding="utf-8").strip()
+    first, _, rest = text.partition("\n\n")
+    title = first.lstrip("# ").split(": ", 1)[-1]
+    lede = ""
+    if rest.startswith("_"):
+        status, _, rest = rest.partition("\n\n")
+        lede = inline(status.strip("_"))
+    return page_head(label, html.escape(title), lede) + f'\n<div class="narrow prose">\n{markdown_to_html(rest)}\n</div>'
+
+
+if BETA:
+    cta = f'<a class="btn gold" href="{BETA}">Join the beta</a>'
+    when = f"Now, as a free beta. <a href=\"{BETA}\">Join the beta</a> on your iPhone and Apple's TestFlight app installs {APP}. It comes to the App Store after the beta."
+    closing_line = "Free beta through Apple's TestFlight app, for iPhone and Apple Watch."
+    facts_first = "Free beta on TestFlight"
+else:
+    cta = f'<a class="btn gold" href="mailto:{EMAIL}?subject={APP}%20beta">Ask to join the beta</a>'
+    when = f"Soon, for iPhone and Apple Watch. Write to <a href=\"mailto:{EMAIL}?subject={APP}%20beta\">{EMAIL}</a> to join the beta."
+    closing_line = "Coming soon to iPhone and Apple Watch."
+    facts_first = "Coming soon"
+
+# The seven mechanisms (CLAUDE.md), each with the study the app's own FAQ links.
+RESEARCH = [
+    ("Sleep sets how hard the day can be.", "After two weeks of six-hour nights, people focused as badly as if they'd been up all night. On a Yellow or Red morning, your plan is lighter.", "Van Dongen and colleagues, 2003", "https://doi.org/10.1093/sleep/26.2.117"),
+    ("Deep work goes in your best hours.", "Attention and memory change through the day with your body clock and how long you've been awake. Hard thinking goes where you're most alert.", "Schmidt and colleagues, 2007", "https://doi.org/10.1080/02643290701754158"),
+    ("Stress gets a two-minute reset.", "When your watch reads you as stressed and you're free, it offers two minutes of slow breathing, then asks how you feel. Slow sighing breaths lifted people's mood.", "Balban and colleagues, 2023", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/"),
+    ("Short breaks keep you fresher.", "Across 22 studies, breaks of up to 10 minutes left people less tired and more energetic. After three meetings in a row, your plan finds one.", "Albulescu and colleagues, 2022", "https://doi.org/10.1371/journal.pone.0272460"),
+    ("Every day has a stopping point.", "People can learn to switch off from work in the evening. Each day gets a time to stop, and late meetings count against it.", "Karabinski and colleagues, 2021", "https://doi.org/10.1037/ocp0000280"),
+    ("A steady bedtime, set from tomorrow.", f"In 60,977 adults, steady sleep times mattered more than long nights. {APP} counts back from tomorrow's first meeting and the sleep you need.", "Windred and colleagues, 2024", "https://doi.org/10.1093/sleep/zsad253"),
+]
+research = "".join(
+    f'<div><h3>{title}</h3><p>{text}</p><p class="source"><a href="{link}">{source}</a></p></div>'
+    for title, text, source, link in RESEARCH
+) + f'<div><h3>Check-ins, set beside your days.</h3><p>Say how you feel, and {APP} saves it to Apple Health as your State of Mind, then sets it beside your sleep and stress. What it finds is a pattern so far, never proof of a cause.</p></div>'
+
+home = f"""<section class="sky hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="label">{APP}, for iPhone and Apple Watch</span>
+      <h1>Know how you're doing. <em>Get a day that fits.</em></h1>
+      <p class="lede">{APP} reads your body, your mind and your calendar. Each morning it shows a few clear takeaways, then plans a workday that gets your best work done and still leaves you well.</p>
+      <div class="from"><span class="gem" aria-hidden="true"></span><span><small>Today</small>You're well rested. Your body recovered and your mind's been calmer. Save hard thinking for your Deep Work, 4:00 to 5:30 PM.</span></div>
+      <div class="buttons">{cta}<a class="btn line" href="#how">See how it works</a></div>
+      <div class="facts"><span>{facts_first}</span><span>iPhone and Apple Watch</span><span>No account</span></div>
+    </div>
+    <div class="devices" role="img" aria-label="{APP}'s Today screen at night and by day: you're well rested, with tiles for sleep, recovery, fitness and mind">
+      <div class="phone back"><img src="/assets/screen-today-day.jpg" alt="" width="552" height="1200"></div>
+      <div class="phone front"><img src="/assets/screen-today-night.jpg" alt="" width="552" height="1200"><span class="island" aria-hidden="true"></span></div>
+    </div>
+  </div>
+</section>
+<section class="strip">
+  <div class="wrap numbers">
+    <div><b>4</b><span>tiles each morning: sleep, recovery, fitness and mind, each against your own baseline.</span></div>
+    <div><b>2<small>min</small></b><span>to reset when your watch reads stress, then a quick check on how you feel.</span></div>
+    <div><b>0<small>accounts</small></b><span>Your readings stay on your iPhone and Apple Watch.</span></div>
+  </div>
+</section>
+<section id="how">
+  <div class="wrap">
+    <div class="center stack"><span class="label">How it works</span><h2>A clear read, then a day that fits.</h2><p class="lede">The takeaway is why you open it. The plan is why you keep it.</p></div>
+    <div class="grid">
+      <div><h3>{APP} reads your night.</h3><p>Sleep, heart rate, heart rate variability and cardio fitness from Apple Health, each set against your own baseline from the weeks before. You're only ever compared with yourself.</p></div>
+      <div><h3>Today shows how you're doing.</h3><p>One sentence, then four tiles: Sleep, Recovery, Fitness and Mind. Recovery comes as a colour, and estimates are always marked as estimates.</p><div class="chips"><span class="chip green">Green</span><span class="chip yellow">Yellow</span><span class="chip red">Red</span></div></div>
+      <div><h3>Plan fits your workday.</h3><p>Deep work in your best hours, breaks after long runs of meetings, a time to stop and tonight's bedtime, around the calendar you already have. {APP} never moves your meetings without your tap.</p></div>
+    </div>
+  </div>
+</section>
+<section class="dawn day-band">
+  <div class="wrap day-grid">
+    <div class="day-copy">
+      <span class="label">Your day</span>
+      <h2>Each part has a reason.</h2>
+      <p class="lede">Plan lays out your workday hour by hour. Tap any part to see why it's there.</p>
+      <ol class="day-list">
+        <li><time>9:00</time><span class="dot deep"></span><div><b>Deep work, 2 hours</b><span>Your sharpest hours, kept on your calendar</span></div></li>
+        <li><time>2:40</time><span class="dot walk"></span><div><b>Walk, 10 minutes</b><span>After three meetings in a row</span></div></li>
+        <li><time>6:15</time><span class="dot stop"></span><div><b>Stop work</b><span>Lights out 10:30 for steady sleep</span></div></li>
+      </ol>
+    </div>
+    <div class="devices single" role="img" aria-label="The two-minute reset: two breaths in through your nose, then one long breath out, then Start, 2 minutes">
+      <div class="phone front"><img src="/assets/screen-reset.jpg" alt="" width="552" height="1200" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+<section id="research">
+  <div class="wrap">
+    <div class="center stack"><span class="label">Built on research</span><h2>Seven things {APP} does, and why.</h2><p class="lede">Each one rests on a study, linked here and in the app's Help.</p></div>
+    <div class="grid research">{research}</div>
+  </div>
+</section>
+<section class="panel">
+  <div class="wrap">
+    <div class="center"><span class="label">What {APP} stands for</span></div>
+    <div class="grid">
+      <div><h3>Fresher, not busier.</h3><p>The plan leaves room for breaks, a walk and a time to stop, so a good day still leaves you well.</p></div>
+      <div><h3>Honest about estimates.</h3><p>Fitness age, energy reserve and stress are {APP}'s estimates, and say so. {APP} isn't a medical device, so trust how you feel.</p></div>
+      <div><h3>Private by design.</h3><p>No account and no server. Your readings stay on your iPhone, and nothing about your health is ever sent anywhere. <a href="/privacy.html">Read the privacy policy.</a></p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="narrow">
+    <div class="center stack faq-head"><h2>Questions</h2>{LOTUS}</div>
+    <details><summary>What do I need?</summary><p>An iPhone, and an Apple Watch for the most complete read. Every reading comes from Apple Health. An Oura ring or a Garmin watch that saves to Apple Health gives you sleep, heart rate, check-ins and the plan, without heart rate variability or cardio fitness.</p></details>
+    <details><summary>Does {APP} move my meetings?</summary><p>No. {APP} plans around your calendar. Protected blocks go on the calendar you choose, and breaks and walks on a separate calendar called {APP}. A meeting moves only when you tap to move it.</p></details>
+    <details><summary>What about workouts?</summary><p>{APP} sizes and times a session to how you recovered, then opens the app made for it: runs in Gladmile, strength and Flow in Quiet Fitness, anything else in Apple's Workout app. The result comes back through Apple Health.</p></details>
+    <details><summary>Is this medical advice?</summary><p>No. {APP} is for everyday wellbeing. Its readings and plans are estimates and can be wrong. If you're worried about your health, talk to a doctor.</p></details>
+    <details><summary>When can I get it?</summary><p>{when}</p></details>
+    <details><summary>How do I get in touch?</summary><p>Write to <a href="mailto:{EMAIL}">{EMAIL}</a>. More help is on the <a href="/support.html">support page</a>.</p></details>
+  </div>
+</section>
+<section class="sky closing center">
+  <div class="wrap stack">
+    <h2>Have a day <em>that fits.</em></h2>
+    <p class="lede">{closing_line}</p>
+    <div class="buttons">{cta}</div>
+  </div>
+</section>"""
+
+support = page_head("Support", "We're glad to help.", "Write to us any time.") + f"""
+<div class="narrow prose">
+<div class="contact">
+  <h2>Contact</h2>
+  <p>Email <a href="mailto:{EMAIL}">{EMAIL}</a> with your question. In the app, Settings, then Help and legal, then Send feedback opens an email with your app and iOS versions, and nothing about your health.</p>
+  <p>{APP} has no account and no server, so we can't see your data. If something looks wrong, tell us what you saw and on which screen, and include a screenshot if you can.</p>
+</div>
+<h2>A reading is missing.</h2>
+<p>{APP} reads Apple Health, so a reading shows once your watch has synced it. Some need a few minutes, or a night's wear. If one never comes, open {APP}'s Settings, then Apple Health access. For fitness, turn on Cardio Fitness, Biological Sex and Date of Birth.</p>
+<h2>How do I connect a work calendar?</h2>
+<p>{APP} reads the calendars on your iPhone, and can also connect a Microsoft 365 or Google work calendar. You sign in on Microsoft's or Google's own page, so {APP} never sees your password. Connect a work calendar only if your employer allows it.</p>
+<h2>How do I move my data to a new iPhone?</h2>
+<p>Each night while your iPhone charges, {APP} saves a copy of your logs, check-ins and settings, which goes into your iPhone's iCloud Backup unless you switch that off in Settings. You can also export all your {APP} data to a file and import it on the new iPhone. What {APP} reads from Apple Health comes from Apple Health itself.</p>
+<h2>How do I delete my data?</h2>
+<p>Use Delete everything in the app's settings. It removes everything {APP} keeps on your iPhone, including its nightly copies and any work calendar sign-in. What {APP} saved to Apple Health stays there until you delete it in the Health app. The <a href="/privacy.html">privacy policy</a> has the details.</p>
+<h2>Who makes {APP}?</h2>
+<p>{MAKER}, a New York limited liability company. Write to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+</div>"""
+
+not_found = page_head("Page not found", "This page isn't here.", 'The link may be old. <a href="/">Go to the home page</a>.')
+
+pages = {
+    "index.html": (f"{APP}: know how you're doing, get a day that fits", f"{APP} reads your sleep, recovery, fitness, mind and calendar, then plans a workday that gets your best work done and still leaves you well. For iPhone and Apple Watch.", home),
+    "privacy.html": (f"{APP}: Privacy policy", f"What {APP} reads, keeps and shares. No account, no server, no advertising.", legal_page("privacy-policy.md", "Privacy")),
+    "terms.html": (f"{APP}: Terms", f"{APP} uses Apple's Standard End User License Agreement, with a few short terms. Made by {MAKER}.", legal_page("terms-of-use.md", "Terms")),
+    "support.html": (f"{APP}: Support", f"Help with {APP}, and how to contact us.", support),
+    "404.html": (f"{APP}: Page not found", f"This page isn't on {DOMAIN}.", not_found),
+}
+for name, (title, description, body) in pages.items():
+    (root / name).write_text(page(name, title, description, body), encoding="utf-8")
+print("Wrote " + ", ".join(pages))
