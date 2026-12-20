@@ -147,7 +147,7 @@ RESEARCH = [
     ("Deep work goes in your best hours.", "Attention and memory change through the day with your body clock and how long you've been awake. Hard thinking goes where you're most alert.", "Schmidt and colleagues, 2007", "https://doi.org/10.1080/02643290701754158"),
     ("Stress gets a two-minute reset.", "When your watch reads you as stressed and you're free, it offers two minutes of slow breathing, then asks how you feel. Slow sighing breaths lifted people's mood.", "Balban and colleagues, 2023", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/"),
     ("Short breaks keep you fresher.", "Across 22 studies, breaks of up to 10 minutes left people less tired and more energetic. After three meetings in a row, your plan finds one.", "Albulescu and colleagues, 2022", "https://doi.org/10.1371/journal.pone.0272460"),
-    ("Every day has a stopping point.", "People can learn to switch off from work in the evening. Each day gets a time to stop, and late meetings count against it.", "Karabinski and colleagues, 2021", "https://doi.org/10.1037/ocp0000280"),
+    ("Every day has a stopping point.", "Across 86 studies, people who switched off from work after hours slept better and were less exhausted. Each day gets a time to stop, and late meetings count against it.", "Wendsche and Lohmann-Haislah, 2017", "https://doi.org/10.3389/fpsyg.2016.02072"),
     ("A steady bedtime, set from tomorrow.", f"In 60,977 adults, steady sleep times mattered more than long nights. {APP} counts back from tomorrow's first meeting and the sleep you need.", "Windred and colleagues, 2024", "https://doi.org/10.1093/sleep/zsad253"),
 ]
 research = "".join(
@@ -248,7 +248,7 @@ support = page_head("Support", "We're glad to help.", "Write to us any time.") +
   <p>{APP} has no account and no server, so we can't see your data. If something looks wrong, tell us what you saw and on which screen, and include a screenshot if you can.</p>
 </div>
 <h2>A reading is missing.</h2>
-<p>{APP} reads Apple Health, so a reading shows once your watch has synced it. Some need a few minutes, or a night's wear. If one never comes, open {APP}'s Settings, then Apple Health access. For fitness, turn on Cardio Fitness, Biological Sex and Date of Birth.</p>
+<p>{APP} reads Apple Health, so a reading shows once your watch has synced it. Some take a few minutes, and overnight ones need a night's wear. If one never comes, open {APP}'s Settings, then Apple Health access. For fitness, turn on Cardio Fitness, Biological Sex and Date of Birth.</p>
 <h2>How do I connect a work calendar?</h2>
 <p>{APP} reads the calendars on your iPhone, and can also connect a Microsoft 365 or Google work calendar. You sign in on Microsoft's or Google's own page, so {APP} never sees your password. Connect a work calendar only if your employer allows it.</p>
 <h2>How do I move my data to a new iPhone?</h2>
