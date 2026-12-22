@@ -16,7 +16,8 @@ import re
 APP = "Ojana"
 DOMAIN = "ojana.app"
 MAKER = "Gati Labs LLC"
-EMAIL = "support@gati-labs.com"  # the address the app and its privacy policy give (Brand.supportEmail)
+EMAIL = "hello@ojana.app"  # questions, privacy requests and the beta (Brand.contactEmail in the app)
+FEEDBACK = "feedback@ojana.app"  # ideas and problems (Brand.feedbackEmail in the app)
 BETA = ""  # TestFlight public link once there is one; empty shows "Coming soon" instead of Join the beta
 
 root = pathlib.Path(__file__).resolve().parent
@@ -64,11 +65,11 @@ def page(filename, title, description, body):
     <div class="top">
       <div>
         <a class="wordmark" href="/"><img src="/assets/apple-touch-icon.png" alt="" width="34" height="34">{APP}</a>
-        <p class="say">Do your best work<br>at your best hours.</p>
+        <p class="say">Know your energy.<br>Plan a better workday.</p>
       </div>
       <div>
         <h3>Help</h3>
-        <ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="/support.html">Support</a></li></ul>
+        <ul><li>Contact: <a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Feedback: <a href="mailto:{FEEDBACK}">{FEEDBACK}</a></li><li><a href="/support.html">Support</a></li></ul>
       </div>
       <div>
         <h3>{APP}</h3>
@@ -159,8 +160,8 @@ home = f"""<section class="sky hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <span class="label">{APP}, for iPhone and Apple Watch</span>
-      <h1>Do your best work <em>at your best hours.</em></h1>
-      <p class="lede">{APP} works like a personal assistant who watches your energy. It reads how your body recovered, then finds the right times for deep work, meetings and exercise.</p>
+      <h1>Know your energy. <em>Plan a better workday.</em></h1>
+      <p class="lede">{APP} shows how well you recovered, how much energy you have now and any signs of stress. Then it finds the best times for deep work, meetings, exercise and rest.</p>
       <div class="from"><span class="gem" aria-hidden="true"></span><span><small>Today</small>You're well recovered. Deep work fits 10:00 to 11:00 AM, and key meetings fit 3:00 to 5:00 PM.</span></div>
       <div class="buttons">{cta}<a class="btn line" href="#how">See how it works</a></div>
       <div class="facts"><span>{facts_first}</span><span>iPhone and Apple Watch</span><span>No account</span></div>
@@ -171,20 +172,14 @@ home = f"""<section class="sky hero">
     </div>
   </div>
 </section>
-<section class="strip">
-  <div class="wrap numbers">
-    <div><b>1</b><span>clear plan each morning, built from your sleep, your recovery and your calendar.</span></div>
-    <div><b>2<small>min</small></b><span>to reset when your watch shows signs of stress, then a quick check on how you feel.</span></div>
-    <div><b>0<small>accounts</small></b><span>Your readings stay on your iPhone and Apple Watch.</span></div>
-  </div>
-</section>
 <section id="how">
   <div class="wrap">
-    <div class="center stack"><span class="label">How it works</span><h2>Your energy sets the plan.</h2><p class="lede">See how much energy you have, what is using it, and the best times for the work ahead.</p></div>
-    <div class="grid">
-      <div><h3>Know your energy.</h3><p>Each morning, {APP} shows how you recovered and an estimate of the energy you have. Through the day, one chart shows what used it: meetings, stress, movement and time awake.</p><div class="chips"><span class="chip green">Green</span><span class="chip yellow">Yellow</span><span class="chip red">Red</span></div></div>
-      <div><h3>Catch stress early.</h3><p>With an Apple Watch, {APP} looks for signs of stress while you work. When you're free, it offers a two-minute reset. You choose which alerts you get, and how many in a day.</p></div>
-      <div><h3>Protect tonight.</h3><p>A last coffee time, a bedtime set from tomorrow's first meeting and a gentle wake. Three habits that help you sleep better and start tomorrow with more energy.</p></div>
+    <div class="center stack"><span class="label">How it works</span><h2>Four questions, answered every workday.</h2><p class="lede">{APP} works like a personal assistant who watches your energy, and plans your day around it.</p></div>
+    <div class="grid four">
+      <div><h3>How well did I recover?</h3><p>Each morning, {APP} compares last night's sleep, heart rate and heart rate variability with your own baseline. You see one color: Green, Yellow or Red. After a hard night, your plan is lighter.</p><div class="chips"><span class="chip green">Green</span><span class="chip yellow">Yellow</span><span class="chip red">Red</span></div></div>
+      <div><h3>How much energy do I have now?</h3><p>An estimate of your energy changes through the day, and one chart shows why: meetings, stress, movement and hours awake. When your Apple Watch shows signs of stress and you're free, {APP} offers a two-minute reset.</p></div>
+      <div><h3>What should I do, and when?</h3><p>Deep work goes in your best hours, and key meetings go where you're calm. Breaks, a walk and a time to stop fit around them. {APP} can also suggest a better time for a meeting that wears you out.</p></div>
+      <div><h3>Is it helping?</h3><p>Body shows how your recovery, sleep, stress and fitness change over time. Try one change for two weeks, such as an earlier last coffee, and see what happened to your sleep.</p></div>
     </div>
   </div>
 </section>
@@ -220,9 +215,25 @@ home = f"""<section class="sky hero">
     </div>
   </div>
 </section>
+<section class="day-band" id="tonight">
+  <div class="wrap day-grid">
+    <div class="day-copy">
+      <span class="label">Tonight and tomorrow</span>
+      <h2>A better tomorrow starts tonight.</h2>
+      <p class="lede">Habits looks after the hours that decide how you'll feel in the morning.</p>
+      <h3>A last coffee time.</h3><p>Log a drink in a tap. {APP} counts the caffeine down to bedtime and says when to stop.</p>
+      <h3>A bedtime that fits tomorrow.</h3><p>It's counted back from tomorrow's first meeting and the sleep you need.</p>
+      <h3>A gentle wake.</h3><p>Pick the latest time to get up. Your Apple Watch wakes you if you stir in the 25 minutes before.</p>
+    </div>
+    <div class="devices" role="img" aria-label="{APP}'s Body and Habits screens">
+      <div class="phone back"><img src="/assets/screen-body-light.jpg" alt="" width="552" height="1200" loading="lazy"></div>
+      <div class="phone front"><img src="/assets/screen-habits-light.jpg" alt="" width="552" height="1200" loading="lazy"></div>
+    </div>
+  </div>
+</section>
 <section id="research">
   <div class="wrap">
-    <div class="center stack"><span class="label">Built on research</span><h2>Seven things {APP} does, and why.</h2><p class="lede">Each one rests on a study, linked here and in the app's Help.</p></div>
+    <div class="center stack"><span class="label">Built on research</span><h2>Seven things {APP} does, and why.</h2><p class="lede">The studies behind them are linked here and in the app's Help.</p></div>
     <div class="grid research">{research}</div>
   </div>
 </section>
@@ -232,7 +243,7 @@ home = f"""<section class="sky hero">
     <div class="grid">
       <div><h3>Fresher, not busier.</h3><p>The plan leaves room for breaks, a walk and a time to stop, so a good day still leaves you well.</p></div>
       <div><h3>Honest about estimates.</h3><p>Fitness age, energy reserve and stress are {APP}'s estimates, and say so. {APP} isn't a medical device, so trust how you feel.</p></div>
-      <div><h3>Private by design.</h3><p>No account and no server. Your readings stay on your iPhone, and nothing about your health is ever sent anywhere. <a href="/privacy.html">Read the privacy policy.</a></p></div>
+      <div><h3>Private by design.</h3><p>No account and no server. Your readings stay on your iPhone and Apple Watch, and {APP} never sends your health readings to us or anyone else. <a href="/privacy.html">Read the privacy policy.</a></p></div>
     </div>
   </div>
 </section>
@@ -240,14 +251,18 @@ home = f"""<section class="sky hero">
   <div class="narrow">
     <div class="center stack faq-head"><h2>Questions</h2>{LOTUS}</div>
     <details><summary>What do I need?</summary><p>An iPhone, and an Apple Watch for the most complete read. Every reading comes from Apple Health. An Oura ring or a Garmin watch that saves to Apple Health gives you sleep, heart rate, check-ins and the plan, without heart rate variability or cardio fitness.</p></details>
+    <details><summary>What does {APP} do that my watch doesn't?</summary><p>Your watch measures your body. {APP} sets those readings beside your calendar and plans your workday from both: when to focus, when to meet, when to take a break and when to stop.</p></details>
+    <details><summary>How does {APP} know my energy?</summary><p>It's an estimate. It starts each morning from your sleep and overnight readings. Hours awake, meetings, stress and moving use it up, and rest and naps top it up.</p></details>
     <details><summary>Does {APP} move my meetings?</summary><p>No. {APP} plans around your calendar. It may suggest a better time for a meeting, and the meeting moves only when you tap. If you set the meeting up, your calendar tells the people invited.</p></details>
     <details><summary>What can other people see on my calendar?</summary><p>Only the name and time of each time slot, such as Good for deep work, if your calendar is shared with them. Nothing about your sleep, energy or stress goes on your calendar. Time slots are off until you turn them on.</p></details>
     <details><summary>Why do my time slots move?</summary><p>Each morning, {APP} may move that day's time slots to match your energy. That's why it plans only 5 workdays ahead. A time slot you move or delete yourself stays as you left it.</p></details>
     <details><summary>Does {APP} need my contacts?</summary><p>No. You add people to a meeting in your own calendar. From the calendars you choose, {APP} keeps only how many people are invited, not who they are.</p></details>
     <details><summary>What about workouts?</summary><p>{APP} sizes and times a session to how you recovered, then opens the app made for it: runs in Gladmile, strength and Flow in Quiet Fitness, anything else in Apple's Workout app. The result comes back through Apple Health.</p></details>
+    <details><summary>Does it work with Outlook and Google Calendar?</summary><p>Yes. {APP} reads the calendars already on your iPhone, and can also connect a Microsoft 365 or Google work calendar. You sign in on their own page, so {APP} never sees your password.</p></details>
+    <details><summary>Where does my data go?</summary><p>Your readings stay on your iPhone and Apple Watch. The logs and check-ins you make can go into your own iCloud Backup, and you can switch that off. Only the blocks and time slots you add go on your calendar, and they say nothing about your health.</p></details>
     <details><summary>Is this medical advice?</summary><p>No. {APP} is for everyday wellbeing. Its readings and plans are estimates and can be wrong. If you're worried about your health, talk to a doctor.</p></details>
     <details><summary>When can I get it?</summary><p>{when}</p></details>
-    <details><summary>How do I get in touch?</summary><p>Write to <a href="mailto:{EMAIL}">{EMAIL}</a>. More help is on the <a href="/support.html">support page</a>.</p></details>
+    <details><summary>How do I get in touch?</summary><p>Write to <a href="mailto:{EMAIL}">{EMAIL}</a> with a question, or <a href="mailto:{FEEDBACK}">{FEEDBACK}</a> with an idea or a problem. More help is on the <a href="/support.html">support page</a>.</p></details>
   </div>
 </section>
 <section class="sky closing center">
@@ -262,7 +277,8 @@ support = page_head("Support", "We're glad to help.", "Write to us any time.") +
 <div class="narrow prose">
 <div class="contact">
   <h2>Contact</h2>
-  <p>Email <a href="mailto:{EMAIL}">{EMAIL}</a> with your question. In the app, Settings, then Help and legal, then Send feedback opens an email with your app and iOS versions, and nothing about your health.</p>
+  <p><b>Questions:</b> <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+  <p><b>Ideas and problems:</b> <a href="mailto:{FEEDBACK}">{FEEDBACK}</a>. In the app, open Settings and tap Send feedback. The email includes your app and iOS versions, and nothing about your health.</p>
   <p>{APP} has no account and no server, so we can't see your data. If something looks wrong, tell us what you saw and on which screen, and include a screenshot if you can.</p>
 </div>
 <h2>A reading is missing.</h2>
@@ -280,7 +296,7 @@ support = page_head("Support", "We're glad to help.", "Write to us any time.") +
 not_found = page_head("Page not found", "This page isn't here.", 'The link may be old. <a href="/">Go to the home page</a>.')
 
 pages = {
-    "index.html": (f"{APP}: do your best work at your best hours", f"{APP} reads how your body recovered, then finds your best times for deep work, meetings and exercise, and puts them on your own calendar if you want. For iPhone and Apple Watch.", home),
+    "index.html": (f"{APP}: know your energy, plan a better workday", f"{APP} shows how well you recovered, how much energy you have and any signs of stress, then finds the best times for deep work, meetings, exercise and rest. For iPhone and Apple Watch.", home),
     "privacy.html": (f"{APP}: Privacy policy", f"What {APP} reads, keeps and shares. No account, no server, no advertising.", legal_page("privacy-policy.md", "Privacy")),
     "terms.html": (f"{APP}: Terms", f"{APP} uses Apple's Standard End User License Agreement, with a few short terms. Made by {MAKER}.", legal_page("terms-of-use.md", "Terms")),
     "support.html": (f"{APP}: Support", f"Help with {APP}, and how to contact us.", support),
