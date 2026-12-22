@@ -161,13 +161,13 @@ home = f"""<section class="sky hero">
       <span class="label">{APP}, for iPhone and Apple Watch</span>
       <h1>Do your best work <em>at your best hours.</em></h1>
       <p class="lede">{APP} works like a personal assistant who watches your energy. It reads how your body recovered, then finds the right times for deep work, meetings and exercise.</p>
-      <div class="from"><span class="gem" aria-hidden="true"></span><span><small>Today</small>You're well recovered. Deep work fits 9:30 to 11:00 AM, and key meetings fit 3:00 to 5:00 PM.</span></div>
+      <div class="from"><span class="gem" aria-hidden="true"></span><span><small>Today</small>You're well recovered. Deep work fits 10:00 to 11:00 AM, and key meetings fit 3:00 to 5:00 PM.</span></div>
       <div class="buttons">{cta}<a class="btn line" href="#how">See how it works</a></div>
       <div class="facts"><span>{facts_first}</span><span>iPhone and Apple Watch</span><span>No account</span></div>
     </div>
-    <div class="devices" role="img" aria-label="{APP}'s Today screen at night and by day: you're well rested, save hard thinking for your Deep Work, with tiles for sleep, recovery, fitness and mind">
-      <div class="phone back"><img src="/assets/screen-today-day.jpg" alt="" width="552" height="1200"></div>
-      <div class="phone front"><img src="/assets/screen-today-night.jpg" alt="" width="552" height="1200"><span class="island" aria-hidden="true"></span></div>
+    <div class="devices" role="img" aria-label="{APP}'s Today and Plan screens: well recovered with 82% energy left, and the day's energy chart with deep work and meetings under it">
+      <div class="phone back"><img src="/assets/screen-today-light.jpg" alt="" width="552" height="1200"></div>
+      <div class="phone front"><img src="/assets/screen-plan-dark.jpg" alt="" width="552" height="1200"><span class="island" aria-hidden="true"></span></div>
     </div>
   </div>
 </section>
@@ -188,13 +188,18 @@ home = f"""<section class="sky hero">
     </div>
   </div>
 </section>
-<section class="panel" id="calendar">
-  <div class="wrap">
-    <div class="center stack"><span class="label">On your own calendar</span><h2>Book meetings at your best times.</h2><p class="lede">Turn on time slots, and {APP} marks the next 5 workdays on the calendar you already use.</p></div>
-    <div class="grid">
-      <div><h3>See your best times.</h3><p>Good for deep work, Good for meetings, Good for tasks and Personal time. The time slots show as free, so people can still book you. You can make any slot block your time.</p></div>
-      <div><h3>Find a time.</h3><p>Say what a meeting is for and how long it is. {APP} suggests up to three times that suit your energy, then opens a new event with the time filled in. You add the people.</p></div>
-      <div><h3>Move what drains you.</h3><p>When a demanding meeting lands in your afternoon dip, {APP} suggests a better time and says why. A meeting moves only when you tap.</p></div>
+<section class="panel day-band" id="calendar">
+  <div class="wrap day-grid">
+    <div class="day-copy">
+      <span class="label">On your own calendar</span>
+      <h2>Book meetings at your best times.</h2>
+      <p class="lede">Turn on time slots, and {APP} marks the next 5 workdays on the calendar you already use.</p>
+      <h3>See your best times.</h3><p>Good for deep work, Good for meetings, Good for tasks and Personal time. The time slots show as free, so people can still book you. You can make any slot block your time.</p>
+      <h3>Find a time.</h3><p>Say what a meeting is for and how long it is. {APP} suggests up to three times that suit your energy, then opens a new event with the time filled in. You add the people.</p>
+      <h3>Move what drains you.</h3><p>When a demanding meeting lands in your afternoon dip, {APP} suggests a better time and says why. A meeting moves only when you tap.</p>
+    </div>
+    <div class="devices single" role="img" aria-label="Your energy, on your calendar: a switch to add time slots, and Open, Blocks or Off for each kind">
+      <div class="phone front"><img src="/assets/screen-calendar.jpg" alt="" width="552" height="1200" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -205,13 +210,13 @@ home = f"""<section class="sky hero">
       <h2>Each part has a reason.</h2>
       <p class="lede">Plan lays out your workday hour by hour. Tap any part to see why it's there.</p>
       <ol class="day-list">
-        <li><time>9:30</time><span class="dot deep"></span><div><b>Deep work, 90 minutes</b><span>In your best hours</span></div></li>
-        <li><time>1:45</time><span class="dot walk"></span><div><b>Walk, 10 minutes</b><span>In your afternoon dip</span></div></li>
+        <li><time>10:00</time><span class="dot deep"></span><div><b>Deep work, 1 hour</b><span>In your best hours</span></div></li>
+        <li><time>1:30</time><span class="dot walk"></span><div><b>Walk, 10 minutes</b><span>In your afternoon dip</span></div></li>
         <li><time>6:15</time><span class="dot stop"></span><div><b>Stop work</b><span>So your mind has time to switch off</span></div></li>
       </ol>
     </div>
-    <div class="devices single" role="img" aria-label="The two-minute reset: two breaths in through your nose, then one long breath out, then Start, 2 minutes">
-      <div class="phone front"><img src="/assets/screen-reset.jpg" alt="" width="552" height="1200" loading="lazy"></div>
+    <div class="devices single" role="img" aria-label="Good times today: deep work 10:00 to 11:00 AM, meetings 3:00 to 5:00 PM and exercise 6:30 to 7:10 PM">
+      <div class="phone front"><img src="/assets/screen-good-times.jpg" alt="" width="552" height="1200" loading="lazy"></div>
     </div>
   </div>
 </section>

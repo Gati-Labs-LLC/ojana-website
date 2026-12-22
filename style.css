@@ -140,6 +140,7 @@ header nav a:hover, header nav a[aria-current="page"] { color: var(--on-night); 
 .dawn .lede { color: #5B5878; }
 .day-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
 .day-copy > * + * { margin-top: 22px; }
+.day-copy > h3 + p { margin-top: 6px; color: var(--muted, inherit); }
 @media (max-width: 920px) { .day-grid { grid-template-columns: 1fr; } }
 .day-list { list-style: none; margin: 36px 0 0 !important; padding: 0; background: #FFFFFF; border: 1px solid rgba(185,142,78,.35); border-radius: var(--radius); }
 .day-list li { display: grid; grid-template-columns: 64px 16px 1fr; gap: 14px; align-items: start; padding: 18px 24px; }
