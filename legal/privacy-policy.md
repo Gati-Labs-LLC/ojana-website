@@ -1,6 +1,6 @@
 # Ojana: Privacy policy
 
-_Effective December 22, 2026_
+_Effective December 23, 2026_
 
 ## In short
 
@@ -34,9 +34,13 @@ If you connect a Google work calendar, Ojana uses the Google Calendar API only t
 
 When you tap to start a session from Plan, Ojana opens the app made for it: Gladmile for runs, Quiet Fitness for strength and Flow, or Apple’s Workout app for anything else. It passes only the kind of session and its minutes, and that it came from Ojana, through a link on your iPhone. No health readings, states or calendar details go with it. The session’s result comes back through Apple Health if you let that app save it there. Each app’s own privacy policy covers what it does. You can also ask Siri, or use Shortcuts, to open or start something in Ojana. Apple handles what you say to Siri and what you set up in Shortcuts, under its own privacy terms. If you add the “Ojana focus” Shortcut, Start focus runs it in Apple’s Shortcuts app to turn on your Work Focus; Ojana passes it nothing but its name.
 
+## Other Gati Labs LLC apps on your iPhone
+
+If you also use another Gati Labs LLC app that shows a morning recovery color, such as Quiet Fitness, Rucktoise or Gladmile, those apps and Ojana share a small folder on your iPhone, so all of them show the same color. It holds the morning’s color; the readings and sleep behind it, for last night and about the month before; the training load from your workouts; the sleep need you chose; this morning’s answers about pain, feeling ill and feeling worn out; and when a workout started. Only Gati Labs LLC’s own apps on the same iPhone can open it. It never leaves your iPhone, and it’s never in iCloud Backup. Your cycle tracking entries are never put there, though the shared color can take them into account. Each morning’s readings and answers replace the last, and the sleep need stays until you change it. Delete everything in Ojana deletes the whole folder. Another of these apps still on your iPhone may share its own readings again after that.
+
 ## What you log
 
-Drinks, check-ins and anything else you log stay on your iPhone, in your iPhone’s own iCloud Backup unless you switch that off, and in any export file you make. Drinks of alcohol and your check-ins are also saved to Apple Health, as described above. The only check-in answers saved there are to “How do you feel?” and, after a reset, “How do you feel now?”. Your other answers, such as “How did that go?” after deep work, and whether anything is hurting or you feel ill or worn out, aren’t saved to Apple Health.
+Drinks, check-ins and anything else you log stay on your iPhone, in your iPhone’s own iCloud Backup unless you switch that off, and in any export file you make. Drinks of alcohol and your check-ins are also saved to Apple Health, as described above. The only check-in answers saved there are to “How do you feel?” and, after a reset, “How do you feel now?”. Your other answers, such as “How did that go?” after deep work, and whether anything is hurting or you feel ill or worn out, aren’t saved to Apple Health. Those last three are shared with other Gati Labs LLC apps on your iPhone, as described above.
 
 ## Where your data is kept
 
@@ -86,7 +90,7 @@ Ojana works with no outside companies except Apple, which provides Apple Health,
 
 ## How long data is kept, and deleting it
 
-Ojana keeps your data on your iPhone until you delete it. Delete everything in Settings removes everything Ojana keeps on your iPhone, including its nightly copies and any work calendar sign-in, and starts setup again. Ojana on your Apple Watch keeps its own readings until you delete the app from the watch. Raw readings copied from Apple Health are removed after about 30 days; what Ojana worked out from them stays until you delete it. Deleting the app also deletes its data from your iPhone, and its copies leave your iCloud Backup the next time your iPhone backs up. What Ojana wrote to Apple Health stays there until you delete it in the Health app, and blocks and time slots on your calendars stay until you remove them there. You can withdraw access to Apple Health, Motion and Fitness or your calendars at any time in your iPhone’s Settings. Emails you send us are kept only as long as we need them to help you.
+Ojana keeps your data on your iPhone until you delete it. Delete everything in Settings removes everything Ojana keeps on your iPhone, including its nightly copies and any work calendar sign-in, and starts setup again. Ojana on your Apple Watch keeps its own readings until you delete the app from the watch. Raw readings copied from Apple Health are removed after about 30 days; what Ojana worked out from them stays until you delete it. Deleting the app also deletes its data from your iPhone, except the folder shared with other Gati Labs LLC apps while one of them is still installed, and its copies leave your iCloud Backup the next time your iPhone backs up. What Ojana wrote to Apple Health stays there until you delete it in the Health app, and blocks and time slots on your calendars stay until you remove them there. You can withdraw access to Apple Health, Motion and Fitness or your calendars at any time in your iPhone’s Settings. Emails you send us are kept only as long as we need them to help you.
 
 ## Your rights
 
