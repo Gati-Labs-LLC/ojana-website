@@ -25,8 +25,8 @@ root = pathlib.Path(__file__).resolve().parent
 STYLE_VERSION = hashlib.sha256((root / "style.css").read_bytes()).hexdigest()[:8]
 NAV = [("/#how", "How it works"), ("/#research", "Research"), ("/support.html", "Support"), ("/privacy.html", "Privacy"), ("/terms.html", "Terms")]
 
-# Ojana's lotus line: one fine gold line that breaks for a lotus bud (LotusDivider in Ojana/Design/LotusInk.swift).
-LOTUS = """<svg class="lotus" viewBox="0 0 600 26" aria-hidden="true" focusable="false"><path d="M42 13H274M326 13H558" /><circle cx="280" cy="13" r="1.2" /><circle cx="320" cy="13" r="1.2" /><g transform="translate(300 19)"><path d="M0 0C-5 -4 -4 -12 0 -17C4 -12 5 -4 0 0M-1 0C-8 -1 -11 -6 -11 -11C-7 -10 -3 -7 -1 -3M1 0C8 -1 11 -6 11 -11C7 -10 3 -7 1 -3" /></g></svg>"""
+# Ojana's feather (BirdDrawing.plume in the app's Shared/UI/Hummingbird.swift): two greens and a gold quill.
+FEATHER = """<svg class="feather" viewBox="-24 -20 128 40" aria-hidden="true" focusable="false"><g transform="rotate(-9 40 0)"><path fill="#3BA684" d="M0 0C30 -17.9 78 -17 100 -2L100 0Z" /><path fill="#1C6E66" d="M0 0C30 17.9 78 17 100 2L100 0Z" /><path class="quill" d="M-22 0H86" /></g></svg>"""
 
 
 def page(filename, title, description, body):
@@ -162,13 +162,13 @@ home = f"""<section class="sky hero">
       <span class="label">{APP}, for iPhone and Apple Watch</span>
       <h1>Know your energy. <em>Plan a better workday.</em></h1>
       <p class="lede">{APP} shows how well you recovered, how much energy you have now and any signs of stress. Then it finds the best times for deep work, meetings, exercise and rest.</p>
-      <div class="from"><span class="gem" aria-hidden="true"></span><span><small>Today</small>You're well recovered. Deep work fits 10:00 to 11:00 AM, and key meetings fit 3:00 to 5:00 PM.</span></div>
+      <div class="from">{FEATHER}<span><small>Today</small>You're well recovered. Deep work fits 9:30 to 11:00 AM, and key meetings fit 3:00 to 5:00 PM.</span></div>
       <div class="buttons">{cta}<a class="btn line" href="#how">See how it works</a></div>
       <div class="facts"><span>{facts_first}</span><span>iPhone and Apple Watch</span><span>No account</span></div>
     </div>
-    <div class="devices" role="img" aria-label="{APP}'s Today and Plan screens: well recovered with 82% energy left, and the day's energy chart with deep work and meetings under it">
+    <div class="devices" role="img" aria-label="{APP}'s Today and Plan screens: well recovered with 92% energy left, and a hummingbird on the line of the day's energy, with deep work and meetings under it">
       <div class="phone back"><img src="/assets/screen-today-light.jpg" alt="" width="552" height="1200"></div>
-      <div class="phone front"><img src="/assets/screen-plan-dark.jpg" alt="" width="552" height="1200"><span class="island" aria-hidden="true"></span></div>
+      <div class="phone front"><img src="/assets/screen-plan-dark.jpg" alt="" width="552" height="1200"></div>
     </div>
   </div>
 </section>
@@ -177,7 +177,7 @@ home = f"""<section class="sky hero">
     <div class="center stack"><span class="label">How it works</span><h2>Four questions, answered every workday.</h2><p class="lede">{APP} works like a personal assistant who watches your energy, and plans your day around it.</p></div>
     <div class="grid four">
       <div><h3>How well did I recover?</h3><p>Each morning, {APP} compares last night's sleep, heart rate and heart rate variability with your own baseline. You see one color: Green, Yellow or Red. After a hard night, your plan is lighter.</p><div class="chips"><span class="chip green">Green</span><span class="chip yellow">Yellow</span><span class="chip red">Red</span></div></div>
-      <div><h3>How much energy do I have now?</h3><p>An estimate of your energy changes through the day, and one chart shows why: meetings, stress, movement and hours awake. When your Apple Watch shows signs of stress and you're free, {APP} offers a two-minute reset.</p></div>
+      <div><h3>How much energy do I have now?</h3><p>An estimate of your energy changes through the day, drawn as one line with a hummingbird where you are now. The chart shows what shaped it: meetings, stress, movement and hours awake. When your Apple Watch shows signs of stress and you're free, {APP} offers a two-minute reset.</p></div>
       <div><h3>What should I do, and when?</h3><p>Deep work goes in your best hours, and key meetings go where you're calm. Breaks, a walk and a time to stop fit around them. {APP} can also suggest a better time for a meeting that wears you out.</p></div>
       <div><h3>Is it helping?</h3><p>Body shows how your recovery, sleep, stress and fitness change over time. Try one change for two weeks, such as an earlier last coffee, and see what happened to your sleep.</p></div>
     </div>
@@ -205,12 +205,12 @@ home = f"""<section class="sky hero">
       <h2>Each part has a reason.</h2>
       <p class="lede">Plan lays out your workday hour by hour. Tap any part to see why it's there.</p>
       <ol class="day-list">
-        <li><time>10:00</time><span class="dot deep"></span><div><b>Deep work, 1 hour</b><span>In your best hours</span></div></li>
+        <li><time>9:30</time><span class="dot deep"></span><div><b>Deep work, 90 minutes</b><span>In your best hours</span></div></li>
         <li><time>1:30</time><span class="dot walk"></span><div><b>Walk, 10 minutes</b><span>In your afternoon dip</span></div></li>
         <li><time>6:15</time><span class="dot stop"></span><div><b>Stop work</b><span>So your mind has time to switch off</span></div></li>
       </ol>
     </div>
-    <div class="devices single" role="img" aria-label="Good times today: deep work 10:00 to 11:00 AM, meetings 3:00 to 5:00 PM and exercise 6:30 to 7:10 PM">
+    <div class="devices single" role="img" aria-label="Good times today: deep work 9:30 to 11:00 AM and meetings 3:00 to 5:00 PM, with the week ahead under them">
       <div class="phone front"><img src="/assets/screen-good-times.jpg" alt="" width="552" height="1200" loading="lazy"></div>
     </div>
   </div>
@@ -221,11 +221,11 @@ home = f"""<section class="sky hero">
       <span class="label">Tonight and tomorrow</span>
       <h2>A better tomorrow starts tonight.</h2>
       <p class="lede">Habits looks after the hours that decide how you'll feel in the morning.</p>
-      <h3>A last coffee time.</h3><p>Log a drink in a tap. {APP} counts the caffeine down to bedtime and says when to stop.</p>
+      <h3>A last coffee time.</h3><p>Log a drink in a tap. {APP} shows about how much caffeine is still in your system, and when to have your last coffee.</p>
       <h3>A bedtime that fits tomorrow.</h3><p>It's counted back from tomorrow's first meeting and the sleep you need.</p>
       <h3>A gentle wake.</h3><p>Pick the latest time to get up. Your Apple Watch wakes you if you stir in the 25 minutes before.</p>
     </div>
-    <div class="devices" role="img" aria-label="{APP}'s Body and Habits screens">
+    <div class="devices" role="img" aria-label="{APP}'s Body screen, with a week of recovery colors, and its Habits screen, with the gentle wake and caffeine">
       <div class="phone back"><img src="/assets/screen-body-light.jpg" alt="" width="552" height="1200" loading="lazy"></div>
       <div class="phone front"><img src="/assets/screen-habits-light.jpg" alt="" width="552" height="1200" loading="lazy"></div>
     </div>
@@ -249,7 +249,7 @@ home = f"""<section class="sky hero">
 </section>
 <section>
   <div class="narrow">
-    <div class="center stack faq-head"><h2>Questions</h2>{LOTUS}</div>
+    <div class="center stack faq-head"><h2>Questions</h2>{FEATHER}</div>
     <details><summary>What do I need?</summary><p>An iPhone, and an Apple Watch for the most complete read. Every reading comes from Apple Health. An Oura ring or a Garmin watch that saves to Apple Health gives you sleep, heart rate, check-ins and the plan, without heart rate variability or cardio fitness.</p></details>
     <details><summary>What does {APP} do that my watch doesn't?</summary><p>Your watch measures your body. {APP} sets those readings beside your calendar and plans your workday from both: when to focus, when to meet, when to take a break and when to stop.</p></details>
     <details><summary>How does {APP} know my energy?</summary><p>It's an estimate. It starts each morning from your sleep and overnight readings. Hours awake, meetings, stress and moving use it up, and rest and naps top it up.</p></details>

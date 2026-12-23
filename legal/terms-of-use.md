@@ -24,4 +24,4 @@ Gladmile, Quiet Fitness and Apple’s Workout app are separate apps with their o
 
 ## Contact
 
-Gati Labs LLC, a New York limited liability company: support@gati-labs.com.
+Gati Labs LLC, a New York limited liability company: hello@ojana.app.
