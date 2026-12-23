@@ -259,7 +259,7 @@ home = f"""<section class="sky hero">
     <details><summary>Does {APP} need my contacts?</summary><p>No. You add people to a meeting in your own calendar. From the calendars you choose, {APP} keeps only how many people are invited, not who they are.</p></details>
     <details><summary>What about workouts?</summary><p>{APP} sizes and times a session to how you recovered, then opens the app made for it: runs in Gladmile, strength and Flow in Quiet Fitness, anything else in Apple's Workout app. The result comes back through Apple Health.</p></details>
     <details><summary>Does it work with Outlook and Google Calendar?</summary><p>Yes. {APP} reads the calendars already on your iPhone, and can also connect a Microsoft 365 or Google work calendar. You sign in on their own page, so {APP} never sees your password.</p></details>
-    <details><summary>Where does my data go?</summary><p>Your readings stay on your iPhone and Apple Watch. The logs and check-ins you make can go into your own iCloud Backup, and you can switch that off. Only the blocks and time slots you add go on your calendar, and they say nothing about your health.</p></details>
+    <details><summary>Where does my data go?</summary><p>Your readings stay on your iPhone and Apple Watch. What you log, your settings and each morning's color can go into your own iCloud Backup, and you can switch that off. Only the blocks and time slots you add go on your calendar, and they say nothing about your health.</p></details>
     <details><summary>Is this medical advice?</summary><p>No. {APP} is for everyday wellbeing. Its readings and plans are estimates and can be wrong. If you're worried about your health, talk to a doctor.</p></details>
     <details><summary>When can I get it?</summary><p>{when}</p></details>
     <details><summary>How do I get in touch?</summary><p>Write to <a href="mailto:{EMAIL}">{EMAIL}</a> with a question, or <a href="mailto:{FEEDBACK}">{FEEDBACK}</a> with an idea or a problem. More help is on the <a href="/support.html">support page</a>.</p></details>
@@ -285,8 +285,9 @@ support = page_head("Support", "We're glad to help.", "Write to us any time.") +
 <p>{APP} reads Apple Health, so a reading shows once your watch has synced it. Some take a few minutes, and overnight ones need a night's wear. If one never comes, open {APP}'s Settings, then Apple Health access. For fitness, turn on Cardio Fitness, Biological Sex and Date of Birth.</p>
 <h2>How do I connect a work calendar?</h2>
 <p>{APP} reads the calendars on your iPhone, and can also connect a Microsoft 365 or Google work calendar. You sign in on Microsoft's or Google's own page, so {APP} never sees your password. Connect a work calendar only if your employer allows it.</p>
-<h2>How do I move my data to a new iPhone?</h2>
-<p>Each night while your iPhone charges, {APP} saves a copy of your logs, check-ins and settings, which goes into your iPhone's iCloud Backup unless you switch that off in Settings. You can also export all your {APP} data to a file and import it on the new iPhone. What {APP} reads from Apple Health comes from Apple Health itself.</p>
+<h2>What happens when I get a new iPhone?</h2>
+<p>Restore it from your iCloud Backup, then set up {APP}. Your history, each morning's color and your settings come back. Apple Health readings aren't in {APP}'s backup. {APP} reads them again, so keep Health turned on in your iPhone's Settings, under your name, then iCloud. Then sign in to your work calendar again.</p>
+<p>No iCloud Backup? Export everything to a file in {APP}'s Settings, then import it on the new iPhone.</p>
 <h2>How do I delete my data?</h2>
 <p>Use Delete everything in the app's settings. It removes everything {APP} keeps on your iPhone, including its nightly copies and any work calendar sign-in. What {APP} saved to Apple Health stays there until you delete it in the Health app. The <a href="/privacy.html">privacy policy</a> has the details.</p>
 <h2>Who makes {APP}?</h2>
