@@ -1,6 +1,6 @@
 # Ojana: Terms of use
 
-_Effective December 18, 2026. Version ojana-2026-12-15-eula._
+_Effective December 23, 2026. Version ojana-2026-12-23-eula._
 
 ## Apple’s license
 
@@ -24,4 +24,4 @@ Gladmile, Quiet Fitness and Apple’s Workout app are separate apps with their o
 
 ## Contact
 
-Gati Labs LLC, a New York limited liability company: support@gati-labs.com.
+Gati Labs LLC, a New York limited liability company: hello@ojana.app.
