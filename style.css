@@ -192,3 +192,13 @@ footer .legal p + p { margin-top: 6px; }
 /* More research, one tap away */
 .more { margin-top: clamp(36px, 5vw, 56px); }
 .more .grid { margin-top: 28px; }
+
+/* Work and life, side by side */
+.halves { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 24px; margin-top: clamp(44px, 6vw, 72px); }
+.halves > div { background: var(--panel); border-radius: var(--radius); padding: clamp(26px, 4vw, 40px); box-shadow: 0 18px 50px -34px rgba(30,26,74,.35); }
+.halves .big { font: 400 clamp(1.55rem, 2.6vw, 1.95rem)/1.2 var(--serif); margin-top: 12px; text-wrap: balance; }
+.halves ul { list-style: none; margin: 26px 0 0; padding: 0; }
+.halves li { padding: 18px 0; border-top: 1px solid var(--hair); }
+.halves li:last-child { padding-bottom: 0; }
+.halves b { display: block; font-weight: 600; }
+.halves li span { display: block; margin-top: 4px; color: var(--muted); }

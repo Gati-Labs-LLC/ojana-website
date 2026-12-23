@@ -65,7 +65,7 @@ def page(filename, title, description, body):
     <div class="top">
       <div>
         <a class="wordmark" href="/"><img src="/assets/apple-touch-icon.png" alt="" width="34" height="34">{APP}</a>
-        <p class="say">Do your best work.<br>Have energy left for your life.</p>
+        <p class="say">Excel at work.<br>Thrive in life.</p>
       </div>
       <div>
         <h3>Help</h3>
@@ -163,8 +163,8 @@ home = f"""<section class="sky hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <span class="label">{APP}, for iPhone and Apple Watch</span>
-      <h1>Do your best work. <em>Have energy left for your life.</em></h1>
-      <p class="lede">{APP} estimates your energy from your sleep and your Apple Watch, then plans your workday around it: hard thinking when you're sharpest, key meetings when you're steady, and a time to stop.</p>
+      <h1>Excel at work. <em>Thrive in life.</em></h1>
+      <p class="lede">You don't have to trade one for the other. {APP} finds your best hours for deep work, meetings, exercise and recovery, then plans your day around them.</p>
       <div class="from">{FEATHER}<span><small>Today</small>You're well recovered. Deep work fits 9:30 to 11:00 AM. You'll have about 57% of your energy left when you stop at 6:15 PM.</span></div>
       <div class="buttons">{cta}<a class="btn line" href="#how">See how it works</a></div>
       <div class="facts"><span>{facts_first}</span><span>iPhone and Apple Watch</span><span>No account</span></div>
@@ -177,12 +177,24 @@ home = f"""<section class="sky hero">
 </section>
 <section id="how">
   <div class="wrap">
-    <div class="center stack"><span class="label">For people who want both</span><h2>Athletes plan around their recovery. Now your workday can, too.</h2><p class="lede">A big career and a full life draw on the same energy. {APP} helps you spend it where it counts.</p></div>
-    <div class="grid four">
-      <div><h3>Be sharp for the work that matters.</h3><p>{APP} finds your best hours from last night's sleep and your body clock, and puts deep work there. One color each morning says how well you recovered. After a hard night, the plan is lighter.</p><div class="chips"><span class="chip green">Green</span><span class="chip yellow">Yellow</span><span class="chip red">Red</span></div></div>
-      <div><h3>Stay steady on a demanding day.</h3><p>When your watch shows signs of stress and you're free, {APP} offers a two-minute reset. It also suggests a better time for a meeting that drains you.</p></div>
-      <div><h3>Have something left at the end of the day.</h3><p>See about how much energy you'll have when you stop work, and what's using it up. A time to stop protects the evening for you and the people you love.</p></div>
-      <div><h3>Keep it up, week after week.</h3><p>See how your recovery, sleep, stress and fitness change over time. Try one change for two weeks, such as an earlier last coffee, and see what it does.</p></div>
+    <div class="center stack"><span class="label">Your best hours, for both</span><h2>Athletes plan around their recovery. Now you can, too.</h2><p class="lede">Work and life draw on the same energy. {APP} estimates yours from your sleep and your Apple Watch, and helps you spend it well on both.</p></div>
+    <div class="halves">
+      <div>
+        <span class="label">At work</span><h3 class="big">Bring your best to what matters most.</h3>
+        <ul>
+          <li><b>Deep work at your sharpest.</b><span>See your best hours each day, and protect them on your calendar.</span></li>
+          <li><b>Key meetings when you're steady.</b><span>{APP} finds a good time for a new one, and suggests a better time for one that drains you.</span></li>
+          <li><b>Recovery between the hard parts.</b><span>Short breaks, a walk, and a two-minute reset when your watch shows signs of stress.</span></li>
+        </ul>
+      </div>
+      <div>
+        <span class="label">In life</span><h3 class="big">Have the energy to enjoy it.</h3>
+        <ul>
+          <li><b>Exercise at a time that fits you.</b><span>{APP} finds an open hour that suits your energy, and sizes the session to how you recovered.</span></li>
+          <li><b>Evenings that are yours.</b><span>A time to stop work, and about how much energy you'll have left when you do.</span></li>
+          <li><b>Habits that help you recover.</b><span>A last coffee time, a steady bedtime and a gentle wake. Try one change for two weeks and see whether it helped your sleep.</span></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -301,7 +313,7 @@ support = page_head("Support", "We're glad to help.", "Write to us any time.") +
 not_found = page_head("Page not found", "This page isn't here.", 'The link may be old. <a href="/">Go to the home page</a>.')
 
 pages = {
-    "index.html": (f"{APP}: do your best work, with energy left for your life", f"{APP} estimates your energy from your sleep and your Apple Watch, then plans your workday around it: deep work at your sharpest, key meetings when you're steady, and a time to stop.", home),
+    "index.html": (f"{APP}: excel at work, thrive in life", f"{APP} finds your best hours for deep work, meetings, exercise and recovery, then plans your day around them. For iPhone and Apple Watch.", home),
     "privacy.html": (f"{APP}: Privacy policy", f"What {APP} reads, keeps and shares. No account, no server, no advertising.", legal_page("privacy-policy.md", "Privacy")),
     "terms.html": (f"{APP}: Terms", f"{APP} uses Apple's Standard End User License Agreement, with a few short terms. Made by {MAKER}.", legal_page("terms-of-use.md", "Terms")),
     "support.html": (f"{APP}: Support", f"Help with {APP}, and how to contact us.", support),
