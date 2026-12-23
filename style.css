@@ -202,3 +202,37 @@ footer .legal p + p { margin-top: 6px; }
 .halves li:last-child { padding-bottom: 0; }
 .halves b { display: block; font-weight: 600; }
 .halves li span { display: block; margin-top: 4px; color: var(--muted); }
+
+/* Sunrise: the home page opens in morning light, always light, with the app's hummingbird (Shared/UI/Hummingbird.swift)
+   climbing the line of the day's energy. The page ends in the evening sky. */
+.sunrise { position: relative; overflow: hidden; color: #1E1A4A; padding: clamp(120px, 12vw, 150px) 0 clamp(64px, 8vw, 100px);
+  background: radial-gradient(circle at 76% 62%, rgba(255,249,226,.98) 0, rgba(255,226,160,.85) 13%, rgba(255,196,128,.45) 30%, transparent 52%),
+              linear-gradient(180deg, #DCE4F7 0%, #F3E3EA 34%, #FFDDBE 68%, #FFEFD6 100%); }
+.sunrise .rise { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rise .line { fill: none; stroke: #D79A35; stroke-width: 3; vector-effect: non-scaling-stroke; }
+.rise .under { fill: rgba(255,250,238,.5); }
+.sunrise-grid { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
+.sunrise .label, .sunrise em { color: #7D4F0E; }
+.sunrise .lede, .sunrise .facts { color: #45416B; }
+.sunrise .facts span::before { background: #B9791C; }
+.sunrise .btn.gold { background: #1E1A4A; color: #FFFFFF; box-shadow: 0 16px 34px -16px rgba(30,26,74,.7); }
+.sunrise .btn.line { border-color: rgba(30,26,74,.4); color: #1E1A4A; }
+.sunrise .bird { width: min(100%, 430px); margin-inline: auto; filter: drop-shadow(0 26px 30px rgba(122,74,20,.22)); animation: hover 5s ease-in-out infinite alternate; }
+@keyframes hover { from { transform: translateY(8px); } to { transform: translateY(-10px); } }
+.at-dawn header, .at-dawn header .wordmark, .at-dawn header nav a:hover { color: #1E1A4A; }
+.at-dawn header nav a { color: #45416B; }
+.at-dawn header nav a:hover { border-bottom-color: #B9791C; }
+.sunrise a:focus-visible, .at-dawn header a:focus-visible { outline-color: #1E1A4A; }
+
+/* The morning: Today's screen, and what it says */
+.morning .from { background: var(--panel); border-color: var(--hair); color: var(--ink); }
+.morning .from small { color: var(--gold); }
+.morning .phone { box-shadow: inset 0 0 0 1.5px #5C5C60, 0 40px 70px -34px rgba(30,26,74,.55); }
+
+@media (max-width: 920px) {
+  .sunrise-grid { grid-template-columns: 1fr; }
+  .sunrise .bird { order: -1; width: min(62vw, 300px); }
+  .morning .hero-copy { order: -1; }
+}
+@media (max-width: 920px) { .sunrise .rise { height: 460px; } .rise .under { fill: none; } .sunrise { background: radial-gradient(circle at 62% 300px, rgba(255,249,226,.98) 0, rgba(255,226,160,.8) 120px, rgba(255,196,128,.4) 260px, transparent 430px), linear-gradient(180deg, #DCE4F7 0, #F3E3EA 220px, #FFDDBE 460px, #FFF3E0 100%); } }
+@media (max-width: 560px) { .sunrise { padding-top: 136px; } .sunrise .buttons .btn { flex: 1 1 100%; } }

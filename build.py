@@ -30,6 +30,7 @@ FEATHER = """<svg class="feather" viewBox="-24 -20 128 40" aria-hidden="true" fo
 
 
 def page(filename, title, description, body):
+    at_dawn = filename == "index.html"  # the home page opens at sunrise; the others keep the night sky
     nav = "".join(
         f'<a href="{href}"{" aria-current=\"page\"" if href == "/" + filename else ""}>{label}</a>'
         for href, label in NAV
@@ -40,7 +41,7 @@ def page(filename, title, description, body):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0D0B2A">
+<meta name="theme-color" content="{"#DCE4F7" if at_dawn else "#0D0B2A"}">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(description)}">
 <meta property="og:title" content="{html.escape(title)}">
@@ -50,7 +51,7 @@ def page(filename, title, description, body):
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v={STYLE_VERSION}">
 </head>
-<body>
+<body{' class="at-dawn"' if at_dawn else ""}>
 <header>
   <div class="wrap">
     <a class="wordmark" href="/"><img src="/assets/apple-touch-icon.png" alt="" width="34" height="34">{APP}</a>
@@ -159,19 +160,31 @@ FIRST = (0, 1, 4)  # the three behind the page's promise: sleep, best hours, a s
 research = "".join(studies[i] for i in FIRST)
 more_research = "".join(s for i, s in enumerate(studies) if i not in FIRST) + f'<div><h3>Check-ins, set beside your days.</h3><p>Say how you feel, and {APP} saves it to Apple Health as your State of Mind, then sets it beside your sleep and stress. What it finds is a pattern so far, never proof of a cause.</p></div>'
 
-home = f"""<section class="sky hero">
-  <div class="wrap hero-grid">
+home = f"""<section class="sunrise">
+  <svg class="rise" viewBox="0 0 1440 720" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="under" d="M0 690C360 690 620 640 840 530S1200 310 1440 250V720H0Z" /><path class="line" d="M0 690C360 690 620 640 840 530S1200 310 1440 250" /></svg>
+  <div class="wrap sunrise-grid">
     <div class="hero-copy">
       <span class="label">{APP}, for iPhone and Apple Watch</span>
       <h1>Excel at work. <em>Thrive in life.</em></h1>
-      <p class="lede">You don't have to trade one for the other. {APP} finds your best hours for deep work and meetings, and makes room for exercise, recovery and sleep.</p>
-      <div class="from">{FEATHER}<span><small>Today</small>You're well recovered. Deep work fits 9:30 to 11:00 AM. You'll have about 57% of your energy left when you stop at 6:15 PM.</span></div>
+      <p class="lede">Wake up knowing when you'll be at your best. {APP} finds your hours for deep work and meetings, and keeps room for exercise, recovery and the people you love.</p>
       <div class="buttons">{cta}<a class="btn line" href="#how">See how it works</a></div>
       <div class="facts"><span>{facts_first}</span><span>iPhone and Apple Watch</span><span>No account</span></div>
     </div>
+    <img class="bird" src="/assets/hummingbird.webp" alt="{APP}'s hummingbird, in flight at sunrise" width="767" height="985">
+  </div>
+</section>
+<section class="morning">
+  <div class="wrap hero-grid">
     <div class="devices" role="img" aria-label="{APP}'s Today and Plan screens: well recovered with 92% energy left, and a hummingbird on the line of the day's energy, with deep work and meetings under it">
-      <div class="phone back"><img src="/assets/screen-today-light.jpg" alt="" width="552" height="1200"></div>
-      <div class="phone front"><img src="/assets/screen-plan-dark.jpg" alt="" width="552" height="1200"></div>
+      <div class="phone back"><img src="/assets/screen-plan-dark.jpg" alt="" width="552" height="1200"></div>
+      <div class="phone front"><img src="/assets/screen-today-light.jpg" alt="" width="552" height="1200"></div>
+    </div>
+    <div class="hero-copy">
+      <span class="label">Every morning</span>
+      <h2>See what today is good for.</h2>
+      <p class="lede">{APP} reads your sleep and recovery, looks at your calendar, and gives you one clear plan.</p>
+      <div class="from">{FEATHER}<span><small>Today</small>You're well recovered. Deep work fits 9:30 to 11:00 AM. You'll have about 57% of your energy left when you stop at 6:15 PM.</span></div>
+      <p class="lede">After a rough night, the plan is lighter, so you can still do good work and leave time to recover.</p>
     </div>
   </div>
 </section>
