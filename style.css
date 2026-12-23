@@ -34,7 +34,7 @@ a { color: var(--gold); text-decoration-color: currentColor; text-underline-offs
 img { display: block; max-width: 100%; height: auto; }
 p { margin: 0; }
 h1, h2, h3 { margin: 0; }
-h1, h2 { font-family: var(--serif); font-weight: 400; line-height: 1.1; letter-spacing: -0.01em; }
+h1, h2 { text-wrap: balance; font-family: var(--serif); font-weight: 400; line-height: 1.1; letter-spacing: -0.01em; }
 h1 { font-size: clamp(2.5rem, 5.6vw, 4.3rem); }
 h2 { font-size: clamp(2rem, 4.2vw, 3rem); }
 h3 { font: 600 1.12rem/1.3 var(--sans); letter-spacing: -0.005em; }
@@ -188,3 +188,7 @@ footer .legal p + p { margin-top: 6px; }
 
 /* Small screens: the nav wraps under the wordmark, so the page heads start lower */
 @media (max-width: 560px) { header nav { gap: 4px 18px; } header nav a { font-size: .88rem; } .hero, .page-hero { padding-top: 168px; } }
+
+/* More research, one tap away */
+.more { margin-top: clamp(36px, 5vw, 56px); }
+.more .grid { margin-top: 28px; }
