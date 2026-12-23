@@ -164,7 +164,7 @@ home = f"""<section class="sky hero">
     <div class="hero-copy">
       <span class="label">{APP}, for iPhone and Apple Watch</span>
       <h1>Excel at work. <em>Thrive in life.</em></h1>
-      <p class="lede">You don't have to trade one for the other. {APP} finds your best hours for deep work, meetings, exercise and recovery, then plans your day around them.</p>
+      <p class="lede">You don't have to trade one for the other. {APP} finds your best hours for deep work and meetings, and makes room for exercise, recovery and sleep.</p>
       <div class="from">{FEATHER}<span><small>Today</small>You're well recovered. Deep work fits 9:30 to 11:00 AM. You'll have about 57% of your energy left when you stop at 6:15 PM.</span></div>
       <div class="buttons">{cta}<a class="btn line" href="#how">See how it works</a></div>
       <div class="facts"><span>{facts_first}</span><span>iPhone and Apple Watch</span><span>No account</span></div>
@@ -190,7 +190,7 @@ home = f"""<section class="sky hero">
       <div>
         <span class="label">In life</span><h3 class="big">Have the energy to enjoy it.</h3>
         <ul>
-          <li><b>Exercise at a time that fits you.</b><span>{APP} finds an open hour that suits your energy, and sizes the session to how you recovered.</span></li>
+          <li><b>Exercise at a time that fits you.</b><span>{APP} finds an open time you like, clear of your best work hours and your bedtime. After a hard night, the session is easier.</span></li>
           <li><b>Evenings that are yours.</b><span>A time to stop work, and about how much energy you'll have left when you do.</span></li>
           <li><b>Habits that help you recover.</b><span>A last coffee time, a steady bedtime and a gentle wake. Try one change for two weeks and see whether it helped your sleep.</span></li>
         </ul>
@@ -313,7 +313,7 @@ support = page_head("Support", "We're glad to help.", "Write to us any time.") +
 not_found = page_head("Page not found", "This page isn't here.", 'The link may be old. <a href="/">Go to the home page</a>.')
 
 pages = {
-    "index.html": (f"{APP}: excel at work, thrive in life", f"{APP} finds your best hours for deep work, meetings, exercise and recovery, then plans your day around them. For iPhone and Apple Watch.", home),
+    "index.html": (f"{APP}: excel at work, thrive in life", f"{APP} finds your best hours for deep work and meetings, and makes room for exercise, recovery and sleep. For iPhone and Apple Watch.", home),
     "privacy.html": (f"{APP}: Privacy policy", f"What {APP} reads, keeps and shares. No account, no server, no advertising.", legal_page("privacy-policy.md", "Privacy")),
     "terms.html": (f"{APP}: Terms", f"{APP} uses Apple's Standard End User License Agreement, with a few short terms. Made by {MAKER}.", legal_page("terms-of-use.md", "Terms")),
     "support.html": (f"{APP}: Support", f"Help with {APP}, and how to contact us.", support),
