@@ -30,6 +30,7 @@ FEATHER = """<svg class="feather" viewBox="-24 -20 128 40" aria-hidden="true" fo
 
 
 def page(filename, title, description, body):
+    at_dawn = filename == "index.html"  # the home page opens at sunrise; the others keep the night sky
     nav = "".join(
         f'<a href="{href}"{" aria-current=\"page\"" if href == "/" + filename else ""}>{label}</a>'
         for href, label in NAV
@@ -40,7 +41,7 @@ def page(filename, title, description, body):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0D0B2A">
+<meta name="theme-color" content="{"#DCE4F7" if at_dawn else "#0D0B2A"}">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(description)}">
 <meta property="og:title" content="{html.escape(title)}">
@@ -50,7 +51,7 @@ def page(filename, title, description, body):
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v={STYLE_VERSION}">
 </head>
-<body>
+<body{' class="at-dawn"' if at_dawn else ""}>
 <header>
   <div class="wrap">
     <a class="wordmark" href="/"><img src="/assets/apple-touch-icon.png" alt="" width="34" height="34">{APP}</a>
@@ -65,7 +66,7 @@ def page(filename, title, description, body):
     <div class="top">
       <div>
         <a class="wordmark" href="/"><img src="/assets/apple-touch-icon.png" alt="" width="34" height="34">{APP}</a>
-        <p class="say">Know your energy.<br>Plan a better workday.</p>
+        <p class="say">Excel at work.<br>Thrive in life.</p>
       </div>
       <div>
         <h3>Help</h3>
@@ -151,35 +152,62 @@ RESEARCH = [
     ("Every day has a stopping point.", "Across 86 studies, people who switched off from work after hours slept better and were less exhausted. Each day gets a time to stop, and late meetings count against it.", "Wendsche and Lohmann-Haislah, 2017", "https://doi.org/10.3389/fpsyg.2016.02072"),
     ("A steady bedtime, set from tomorrow.", f"In 60,977 adults, steady sleep times mattered more than long nights. {APP} counts back from tomorrow's first meeting and the sleep you need.", "Windred and colleagues, 2024", "https://doi.org/10.1093/sleep/zsad253"),
 ]
-research = "".join(
+studies = [
     f'<div><h3>{title}</h3><p>{text}</p><p class="source"><a href="{link}">{source}</a></p></div>'
     for title, text, source, link in RESEARCH
-) + f'<div><h3>Check-ins, set beside your days.</h3><p>Say how you feel, and {APP} saves it to Apple Health as your State of Mind, then sets it beside your sleep and stress. What it finds is a pattern so far, never proof of a cause.</p></div>'
+]
+FIRST = (0, 1, 4)  # the three behind the page's promise: sleep, best hours, a stopping point
+research = "".join(studies[i] for i in FIRST)
+more_research = "".join(s for i, s in enumerate(studies) if i not in FIRST) + f'<div><h3>Check-ins, set beside your days.</h3><p>Say how you feel, and {APP} saves it to Apple Health as your State of Mind, then sets it beside your sleep and stress. What it finds is a pattern so far, never proof of a cause.</p></div>'
 
-home = f"""<section class="sky hero">
-  <div class="wrap hero-grid">
+home = f"""<section class="sunrise">
+  <svg class="rise" viewBox="0 0 1440 720" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="under" d="M0 690C360 690 620 640 840 530S1200 310 1440 250V720H0Z" /><path class="line" d="M0 690C360 690 620 640 840 530S1200 310 1440 250" /></svg>
+  <div class="wrap sunrise-grid">
     <div class="hero-copy">
       <span class="label">{APP}, for iPhone and Apple Watch</span>
-      <h1>Know your energy. <em>Plan a better workday.</em></h1>
-      <p class="lede">{APP} shows how well you recovered, how much energy you have now and any signs of stress. Then it finds the best times for deep work, meetings, exercise and rest.</p>
-      <div class="from">{FEATHER}<span><small>Today</small>You're well recovered. Deep work fits 9:30 to 11:00 AM, and key meetings fit 3:00 to 5:00 PM.</span></div>
+      <h1>Excel at work. <em>Thrive in life.</em></h1>
+      <p class="lede">Wake up knowing when you'll be at your best. {APP} finds your hours for deep work and meetings, and keeps room for exercise, recovery and the people you love.</p>
       <div class="buttons">{cta}<a class="btn line" href="#how">See how it works</a></div>
       <div class="facts"><span>{facts_first}</span><span>iPhone and Apple Watch</span><span>No account</span></div>
     </div>
+    <img class="bird" src="/assets/hummingbird.webp" alt="{APP}'s hummingbird, in flight at sunrise" width="767" height="985">
+  </div>
+</section>
+<section class="morning">
+  <div class="wrap hero-grid">
     <div class="devices" role="img" aria-label="{APP}'s Today and Plan screens: well recovered with 92% energy left, and a hummingbird on the line of the day's energy, with deep work and meetings under it">
-      <div class="phone back"><img src="/assets/screen-today-light.jpg" alt="" width="552" height="1200"></div>
-      <div class="phone front"><img src="/assets/screen-plan-dark.jpg" alt="" width="552" height="1200"></div>
+      <div class="phone back"><img src="/assets/screen-plan-dark.jpg" alt="" width="552" height="1200"></div>
+      <div class="phone front"><img src="/assets/screen-today-light.jpg" alt="" width="552" height="1200"></div>
+    </div>
+    <div class="hero-copy">
+      <span class="label">Every morning</span>
+      <h2>See what today is good for.</h2>
+      <p class="lede">{APP} reads your sleep and recovery, looks at your calendar, and gives you one clear plan.</p>
+      <div class="from">{FEATHER}<span><small>Today</small>You're well recovered. Deep work fits 9:30 to 11:00 AM. You'll have about 57% of your energy left when you stop at 6:15 PM.</span></div>
+      <p class="lede">After a rough night, the plan is lighter, so you can still do good work and leave time to recover.</p>
     </div>
   </div>
 </section>
 <section id="how">
   <div class="wrap">
-    <div class="center stack"><span class="label">How it works</span><h2>Four questions, answered every workday.</h2><p class="lede">{APP} works like a personal assistant who watches your energy, and plans your day around it.</p></div>
-    <div class="grid four">
-      <div><h3>How well did I recover?</h3><p>Each morning, {APP} compares last night's sleep, heart rate and heart rate variability with your own baseline. You see one color: Green, Yellow or Red. After a hard night, your plan is lighter.</p><div class="chips"><span class="chip green">Green</span><span class="chip yellow">Yellow</span><span class="chip red">Red</span></div></div>
-      <div><h3>How much energy do I have now?</h3><p>An estimate of your energy changes through the day, drawn as one line with a hummingbird where you are now. The chart shows what shaped it: meetings, stress, movement and hours awake. When your Apple Watch shows signs of stress and you're free, {APP} offers a two-minute reset.</p></div>
-      <div><h3>What should I do, and when?</h3><p>Deep work goes in your best hours, and key meetings go where you're calm. Breaks, a walk and a time to stop fit around them. {APP} can also suggest a better time for a meeting that wears you out.</p></div>
-      <div><h3>Is it helping?</h3><p>Body shows how your recovery, sleep, stress and fitness change over time. Try one change for two weeks, such as an earlier last coffee, and see what happened to your sleep.</p></div>
+    <div class="center stack"><span class="label">Your best hours, for both</span><h2>Athletes plan around their recovery. Now you can, too.</h2><p class="lede">Work and life draw on the same energy. {APP} estimates yours from your sleep and your Apple Watch, and helps you spend it well on both.</p></div>
+    <div class="halves">
+      <div>
+        <span class="label">At work</span><h3 class="big">Bring your best to what matters most.</h3>
+        <ul>
+          <li><b>Deep work at your sharpest.</b><span>See your best hours each day, and protect them on your calendar.</span></li>
+          <li><b>Key meetings when you're steady.</b><span>{APP} finds a good time for a new one, and suggests a better time for one that drains you.</span></li>
+          <li><b>Recovery between the hard parts.</b><span>Short breaks, a walk, and a two-minute reset when your watch shows signs of stress.</span></li>
+        </ul>
+      </div>
+      <div>
+        <span class="label">In life</span><h3 class="big">Have the energy to enjoy it.</h3>
+        <ul>
+          <li><b>Exercise at a time that fits you.</b><span>{APP} finds an open time you like, clear of your best work hours and your bedtime. After a hard night, the session is easier.</span></li>
+          <li><b>Evenings that are yours.</b><span>A time to stop work, and about how much energy you'll have left when you do.</span></li>
+          <li><b>Habits that help you recover.</b><span>A last coffee time, a steady bedtime and a gentle wake. Try one change for two weeks and see whether it helped your sleep.</span></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -187,8 +215,8 @@ home = f"""<section class="sky hero">
   <div class="wrap day-grid">
     <div class="day-copy">
       <span class="label">On your own calendar</span>
-      <h2>Book meetings at your best times.</h2>
-      <p class="lede">Turn on time slots, and {APP} marks the next 5 workdays on the calendar you already use.</p>
+      <h2>Your best hours, on the calendar you already use.</h2>
+      <p class="lede">Turn on time slots, and {APP} marks the next 5 workdays. Nothing about your health goes on them.</p>
       <h3>See your best times.</h3><p>Good for deep work, Good for meetings, Good for tasks and Personal time. The time slots show as free, so people can still book you. You can make any slot block your time.</p>
       <h3>Find a time.</h3><p>Say what a meeting is for and how long it is. {APP} suggests up to three times that suit your energy, then opens a new event with the time filled in. You add the people.</p>
       <h3>Move what drains you.</h3><p>When a demanding meeting lands in your afternoon dip, {APP} suggests a better time and says why. A meeting moves only when you say yes.</p>
@@ -202,8 +230,8 @@ home = f"""<section class="sky hero">
   <div class="wrap day-grid">
     <div class="day-copy">
       <span class="label">Your day</span>
-      <h2>Each part has a reason.</h2>
-      <p class="lede">Plan lays out your workday hour by hour. Tap any part to see why it's there.</p>
+      <h2>A plan worth following.</h2>
+      <p class="lede">Your workday, hour by hour. Tap any part to see why it's there.</p>
       <ol class="day-list">
         <li><time>9:30</time><span class="dot deep"></span><div><b>Deep work, 90 minutes</b><span>In your best hours</span></div></li>
         <li><time>1:30</time><span class="dot walk"></span><div><b>Walk, 10 minutes</b><span>In your afternoon dip</span></div></li>
@@ -220,7 +248,7 @@ home = f"""<section class="sky hero">
     <div class="day-copy">
       <span class="label">Tonight and tomorrow</span>
       <h2>A better tomorrow starts tonight.</h2>
-      <p class="lede">Habits looks after the hours that decide how you'll feel in the morning.</p>
+      <p class="lede">The evening shapes how you'll show up in the morning.</p>
       <h3>A last coffee time.</h3><p>Log a drink in a tap. {APP} shows about how much caffeine is still in your system, and when to have your last coffee.</p>
       <h3>A bedtime that fits tomorrow.</h3><p>It's counted back from tomorrow's first meeting and the sleep you need.</p>
       <h3>A gentle wake.</h3><p>Pick the latest time to get up. Your Apple Watch wakes you if you stir in the 25 minutes before.</p>
@@ -233,15 +261,16 @@ home = f"""<section class="sky hero">
 </section>
 <section id="research">
   <div class="wrap">
-    <div class="center stack"><span class="label">Built on research</span><h2>Seven things {APP} does, and why.</h2><p class="lede">The studies behind them are linked here and in the app's Help.</p></div>
+    <div class="center stack"><span class="label">Built on research</span><h2>Every suggestion has a reason.</h2><p class="lede">The studies are linked here and in the app's Help.</p></div>
     <div class="grid research">{research}</div>
+    <details class="more"><summary>Four more reasons</summary><div class="grid research">{more_research}</div></details>
   </div>
 </section>
 <section class="panel">
   <div class="wrap">
     <div class="center"><span class="label">What {APP} stands for</span></div>
     <div class="grid">
-      <div><h3>Fresher, not busier.</h3><p>The plan leaves room for breaks, a walk and a time to stop, so a good day still leaves you well.</p></div>
+      <div><h3>Fresher, not busier.</h3><p>No streaks and no pressure to do more. A good day here has breaks, a walk and a time to stop.</p></div>
       <div><h3>Honest about estimates.</h3><p>Fitness age, energy reserve and stress are {APP}'s estimates, and say so. {APP} isn't a medical device, so trust how you feel.</p></div>
       <div><h3>Private by design.</h3><p>No account and no server. Your readings stay on your iPhone and Apple Watch, and {APP} never sends your health readings to us or anyone else. <a href="/privacy.html">Read the privacy policy.</a></p></div>
     </div>
@@ -267,7 +296,7 @@ home = f"""<section class="sky hero">
 </section>
 <section class="sky closing center">
   <div class="wrap stack">
-    <h2>Better workdays, <em>not longer ones.</em></h2>
+    <h2>Win the workday. <em>Keep the evening.</em></h2>
     <p class="lede">{closing_line}</p>
     <div class="buttons">{cta}</div>
   </div>
@@ -297,7 +326,7 @@ support = page_head("Support", "We're glad to help.", "Write to us any time.") +
 not_found = page_head("Page not found", "This page isn't here.", 'The link may be old. <a href="/">Go to the home page</a>.')
 
 pages = {
-    "index.html": (f"{APP}: know your energy, plan a better workday", f"{APP} shows how well you recovered, how much energy you have and any signs of stress, then finds the best times for deep work, meetings, exercise and rest. For iPhone and Apple Watch.", home),
+    "index.html": (f"{APP}: excel at work, thrive in life", f"{APP} finds your best hours for deep work and meetings, and makes room for exercise, recovery and sleep. For iPhone and Apple Watch.", home),
     "privacy.html": (f"{APP}: Privacy policy", f"What {APP} reads, keeps and shares. No account, no server, no advertising.", legal_page("privacy-policy.md", "Privacy")),
     "terms.html": (f"{APP}: Terms", f"{APP} uses Apple's Standard End User License Agreement, with a few short terms. Made by {MAKER}.", legal_page("terms-of-use.md", "Terms")),
     "support.html": (f"{APP}: Support", f"Help with {APP}, and how to contact us.", support),

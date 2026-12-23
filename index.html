@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0D0B2A">
-<title>Ojana: know your energy, plan a better workday</title>
-<meta name="description" content="Ojana shows how well you recovered, how much energy you have and any signs of stress, then finds the best times for deep work, meetings, exercise and rest. For iPhone and Apple Watch.">
-<meta property="og:title" content="Ojana: know your energy, plan a better workday">
-<meta property="og:description" content="Ojana shows how well you recovered, how much energy you have and any signs of stress, then finds the best times for deep work, meetings, exercise and rest. For iPhone and Apple Watch.">
+<meta name="theme-color" content="#DCE4F7">
+<title>Ojana: excel at work, thrive in life</title>
+<meta name="description" content="Ojana finds your best hours for deep work and meetings, and makes room for exercise, recovery and sleep. For iPhone and Apple Watch.">
+<meta property="og:title" content="Ojana: excel at work, thrive in life">
+<meta property="og:description" content="Ojana finds your best hours for deep work and meetings, and makes room for exercise, recovery and sleep. For iPhone and Apple Watch.">
 <meta property="og:image" content="https://ojana.app/assets/apple-touch-icon.png">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=4a099d9e">
+<link rel="stylesheet" href="/style.css?v=89eeed52">
 </head>
-<body>
+<body class="at-dawn">
 <header>
   <div class="wrap">
     <a class="wordmark" href="/"><img src="/assets/apple-touch-icon.png" alt="" width="34" height="34">Ojana</a>
@@ -22,30 +22,54 @@
   </div>
 </header>
 <main>
-<section class="sky hero">
-  <div class="wrap hero-grid">
+<section class="sunrise">
+  <svg class="rise" viewBox="0 0 1440 720" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="under" d="M0 690C360 690 620 640 840 530S1200 310 1440 250V720H0Z" /><path class="line" d="M0 690C360 690 620 640 840 530S1200 310 1440 250" /></svg>
+  <div class="wrap sunrise-grid">
     <div class="hero-copy">
       <span class="label">Ojana, for iPhone and Apple Watch</span>
-      <h1>Know your energy. <em>Plan a better workday.</em></h1>
-      <p class="lede">Ojana shows how well you recovered, how much energy you have now and any signs of stress. Then it finds the best times for deep work, meetings, exercise and rest.</p>
-      <div class="from"><svg class="feather" viewBox="-24 -20 128 40" aria-hidden="true" focusable="false"><g transform="rotate(-9 40 0)"><path fill="#3BA684" d="M0 0C30 -17.9 78 -17 100 -2L100 0Z" /><path fill="#1C6E66" d="M0 0C30 17.9 78 17 100 2L100 0Z" /><path class="quill" d="M-22 0H86" /></g></svg><span><small>Today</small>You're well recovered. Deep work fits 9:30 to 11:00 AM, and key meetings fit 3:00 to 5:00 PM.</span></div>
+      <h1>Excel at work. <em>Thrive in life.</em></h1>
+      <p class="lede">Wake up knowing when you'll be at your best. Ojana finds your hours for deep work and meetings, and keeps room for exercise, recovery and the people you love.</p>
       <div class="buttons"><a class="btn gold" href="mailto:hello@ojana.app?subject=Ojana%20beta">Ask to join the beta</a><a class="btn line" href="#how">See how it works</a></div>
       <div class="facts"><span>Coming soon</span><span>iPhone and Apple Watch</span><span>No account</span></div>
     </div>
+    <img class="bird" src="/assets/hummingbird.webp" alt="Ojana's hummingbird, in flight at sunrise" width="767" height="985">
+  </div>
+</section>
+<section class="morning">
+  <div class="wrap hero-grid">
     <div class="devices" role="img" aria-label="Ojana's Today and Plan screens: well recovered with 92% energy left, and a hummingbird on the line of the day's energy, with deep work and meetings under it">
-      <div class="phone back"><img src="/assets/screen-today-light.jpg" alt="" width="552" height="1200"></div>
-      <div class="phone front"><img src="/assets/screen-plan-dark.jpg" alt="" width="552" height="1200"></div>
+      <div class="phone back"><img src="/assets/screen-plan-dark.jpg" alt="" width="552" height="1200"></div>
+      <div class="phone front"><img src="/assets/screen-today-light.jpg" alt="" width="552" height="1200"></div>
+    </div>
+    <div class="hero-copy">
+      <span class="label">Every morning</span>
+      <h2>See what today is good for.</h2>
+      <p class="lede">Ojana reads your sleep and recovery, looks at your calendar, and gives you one clear plan.</p>
+      <div class="from"><svg class="feather" viewBox="-24 -20 128 40" aria-hidden="true" focusable="false"><g transform="rotate(-9 40 0)"><path fill="#3BA684" d="M0 0C30 -17.9 78 -17 100 -2L100 0Z" /><path fill="#1C6E66" d="M0 0C30 17.9 78 17 100 2L100 0Z" /><path class="quill" d="M-22 0H86" /></g></svg><span><small>Today</small>You're well recovered. Deep work fits 9:30 to 11:00 AM. You'll have about 57% of your energy left when you stop at 6:15 PM.</span></div>
+      <p class="lede">After a rough night, the plan is lighter, so you can still do good work and leave time to recover.</p>
     </div>
   </div>
 </section>
 <section id="how">
   <div class="wrap">
-    <div class="center stack"><span class="label">How it works</span><h2>Four questions, answered every workday.</h2><p class="lede">Ojana works like a personal assistant who watches your energy, and plans your day around it.</p></div>
-    <div class="grid four">
-      <div><h3>How well did I recover?</h3><p>Each morning, Ojana compares last night's sleep, heart rate and heart rate variability with your own baseline. You see one color: Green, Yellow or Red. After a hard night, your plan is lighter.</p><div class="chips"><span class="chip green">Green</span><span class="chip yellow">Yellow</span><span class="chip red">Red</span></div></div>
-      <div><h3>How much energy do I have now?</h3><p>An estimate of your energy changes through the day, drawn as one line with a hummingbird where you are now. The chart shows what shaped it: meetings, stress, movement and hours awake. When your Apple Watch shows signs of stress and you're free, Ojana offers a two-minute reset.</p></div>
-      <div><h3>What should I do, and when?</h3><p>Deep work goes in your best hours, and key meetings go where you're calm. Breaks, a walk and a time to stop fit around them. Ojana can also suggest a better time for a meeting that wears you out.</p></div>
-      <div><h3>Is it helping?</h3><p>Body shows how your recovery, sleep, stress and fitness change over time. Try one change for two weeks, such as an earlier last coffee, and see what happened to your sleep.</p></div>
+    <div class="center stack"><span class="label">Your best hours, for both</span><h2>Athletes plan around their recovery. Now you can, too.</h2><p class="lede">Work and life draw on the same energy. Ojana estimates yours from your sleep and your Apple Watch, and helps you spend it well on both.</p></div>
+    <div class="halves">
+      <div>
+        <span class="label">At work</span><h3 class="big">Bring your best to what matters most.</h3>
+        <ul>
+          <li><b>Deep work at your sharpest.</b><span>See your best hours each day, and protect them on your calendar.</span></li>
+          <li><b>Key meetings when you're steady.</b><span>Ojana finds a good time for a new one, and suggests a better time for one that drains you.</span></li>
+          <li><b>Recovery between the hard parts.</b><span>Short breaks, a walk, and a two-minute reset when your watch shows signs of stress.</span></li>
+        </ul>
+      </div>
+      <div>
+        <span class="label">In life</span><h3 class="big">Have the energy to enjoy it.</h3>
+        <ul>
+          <li><b>Exercise at a time that fits you.</b><span>Ojana finds an open time you like, clear of your best work hours and your bedtime. After a hard night, the session is easier.</span></li>
+          <li><b>Evenings that are yours.</b><span>A time to stop work, and about how much energy you'll have left when you do.</span></li>
+          <li><b>Habits that help you recover.</b><span>A last coffee time, a steady bedtime and a gentle wake. Try one change for two weeks and see whether it helped your sleep.</span></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -53,8 +77,8 @@
   <div class="wrap day-grid">
     <div class="day-copy">
       <span class="label">On your own calendar</span>
-      <h2>Book meetings at your best times.</h2>
-      <p class="lede">Turn on time slots, and Ojana marks the next 5 workdays on the calendar you already use.</p>
+      <h2>Your best hours, on the calendar you already use.</h2>
+      <p class="lede">Turn on time slots, and Ojana marks the next 5 workdays. Nothing about your health goes on them.</p>
       <h3>See your best times.</h3><p>Good for deep work, Good for meetings, Good for tasks and Personal time. The time slots show as free, so people can still book you. You can make any slot block your time.</p>
       <h3>Find a time.</h3><p>Say what a meeting is for and how long it is. Ojana suggests up to three times that suit your energy, then opens a new event with the time filled in. You add the people.</p>
       <h3>Move what drains you.</h3><p>When a demanding meeting lands in your afternoon dip, Ojana suggests a better time and says why. A meeting moves only when you say yes.</p>
@@ -68,8 +92,8 @@
   <div class="wrap day-grid">
     <div class="day-copy">
       <span class="label">Your day</span>
-      <h2>Each part has a reason.</h2>
-      <p class="lede">Plan lays out your workday hour by hour. Tap any part to see why it's there.</p>
+      <h2>A plan worth following.</h2>
+      <p class="lede">Your workday, hour by hour. Tap any part to see why it's there.</p>
       <ol class="day-list">
         <li><time>9:30</time><span class="dot deep"></span><div><b>Deep work, 90 minutes</b><span>In your best hours</span></div></li>
         <li><time>1:30</time><span class="dot walk"></span><div><b>Walk, 10 minutes</b><span>In your afternoon dip</span></div></li>
@@ -86,7 +110,7 @@
     <div class="day-copy">
       <span class="label">Tonight and tomorrow</span>
       <h2>A better tomorrow starts tonight.</h2>
-      <p class="lede">Habits looks after the hours that decide how you'll feel in the morning.</p>
+      <p class="lede">The evening shapes how you'll show up in the morning.</p>
       <h3>A last coffee time.</h3><p>Log a drink in a tap. Ojana shows about how much caffeine is still in your system, and when to have your last coffee.</p>
       <h3>A bedtime that fits tomorrow.</h3><p>It's counted back from tomorrow's first meeting and the sleep you need.</p>
       <h3>A gentle wake.</h3><p>Pick the latest time to get up. Your Apple Watch wakes you if you stir in the 25 minutes before.</p>
@@ -99,15 +123,16 @@
 </section>
 <section id="research">
   <div class="wrap">
-    <div class="center stack"><span class="label">Built on research</span><h2>Seven things Ojana does, and why.</h2><p class="lede">The studies behind them are linked here and in the app's Help.</p></div>
-    <div class="grid research"><div><h3>Sleep sets how hard the day can be.</h3><p>After two weeks of six-hour nights, people focused as badly as if they'd been up all night. On a Yellow or Red morning, your plan is lighter.</p><p class="source"><a href="https://doi.org/10.1093/sleep/26.2.117">Van Dongen and colleagues, 2003</a></p></div><div><h3>Deep work goes in your best hours.</h3><p>Attention and memory change through the day with your body clock and how long you've been awake. Hard thinking goes where you're most alert.</p><p class="source"><a href="https://doi.org/10.1080/02643290701754158">Schmidt and colleagues, 2007</a></p></div><div><h3>Stress gets a two-minute reset.</h3><p>When your watch shows signs of stress and you're free, it offers two minutes of slow breathing, then asks how you feel. Slow sighing breaths lifted people's mood.</p><p class="source"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/">Balban and colleagues, 2023</a></p></div><div><h3>Short breaks keep you fresher.</h3><p>Across 22 studies, breaks of up to 10 minutes left people less tired and more energetic. After three meetings in a row, your plan finds one.</p><p class="source"><a href="https://doi.org/10.1371/journal.pone.0272460">Albulescu and colleagues, 2022</a></p></div><div><h3>Every day has a stopping point.</h3><p>Across 86 studies, people who switched off from work after hours slept better and were less exhausted. Each day gets a time to stop, and late meetings count against it.</p><p class="source"><a href="https://doi.org/10.3389/fpsyg.2016.02072">Wendsche and Lohmann-Haislah, 2017</a></p></div><div><h3>A steady bedtime, set from tomorrow.</h3><p>In 60,977 adults, steady sleep times mattered more than long nights. Ojana counts back from tomorrow's first meeting and the sleep you need.</p><p class="source"><a href="https://doi.org/10.1093/sleep/zsad253">Windred and colleagues, 2024</a></p></div><div><h3>Check-ins, set beside your days.</h3><p>Say how you feel, and Ojana saves it to Apple Health as your State of Mind, then sets it beside your sleep and stress. What it finds is a pattern so far, never proof of a cause.</p></div></div>
+    <div class="center stack"><span class="label">Built on research</span><h2>Every suggestion has a reason.</h2><p class="lede">The studies are linked here and in the app's Help.</p></div>
+    <div class="grid research"><div><h3>Sleep sets how hard the day can be.</h3><p>After two weeks of six-hour nights, people focused as badly as if they'd been up all night. On a Yellow or Red morning, your plan is lighter.</p><p class="source"><a href="https://doi.org/10.1093/sleep/26.2.117">Van Dongen and colleagues, 2003</a></p></div><div><h3>Deep work goes in your best hours.</h3><p>Attention and memory change through the day with your body clock and how long you've been awake. Hard thinking goes where you're most alert.</p><p class="source"><a href="https://doi.org/10.1080/02643290701754158">Schmidt and colleagues, 2007</a></p></div><div><h3>Every day has a stopping point.</h3><p>Across 86 studies, people who switched off from work after hours slept better and were less exhausted. Each day gets a time to stop, and late meetings count against it.</p><p class="source"><a href="https://doi.org/10.3389/fpsyg.2016.02072">Wendsche and Lohmann-Haislah, 2017</a></p></div></div>
+    <details class="more"><summary>Four more reasons</summary><div class="grid research"><div><h3>Stress gets a two-minute reset.</h3><p>When your watch shows signs of stress and you're free, it offers two minutes of slow breathing, then asks how you feel. Slow sighing breaths lifted people's mood.</p><p class="source"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/">Balban and colleagues, 2023</a></p></div><div><h3>Short breaks keep you fresher.</h3><p>Across 22 studies, breaks of up to 10 minutes left people less tired and more energetic. After three meetings in a row, your plan finds one.</p><p class="source"><a href="https://doi.org/10.1371/journal.pone.0272460">Albulescu and colleagues, 2022</a></p></div><div><h3>A steady bedtime, set from tomorrow.</h3><p>In 60,977 adults, steady sleep times mattered more than long nights. Ojana counts back from tomorrow's first meeting and the sleep you need.</p><p class="source"><a href="https://doi.org/10.1093/sleep/zsad253">Windred and colleagues, 2024</a></p></div><div><h3>Check-ins, set beside your days.</h3><p>Say how you feel, and Ojana saves it to Apple Health as your State of Mind, then sets it beside your sleep and stress. What it finds is a pattern so far, never proof of a cause.</p></div></div></details>
   </div>
 </section>
 <section class="panel">
   <div class="wrap">
     <div class="center"><span class="label">What Ojana stands for</span></div>
     <div class="grid">
-      <div><h3>Fresher, not busier.</h3><p>The plan leaves room for breaks, a walk and a time to stop, so a good day still leaves you well.</p></div>
+      <div><h3>Fresher, not busier.</h3><p>No streaks and no pressure to do more. A good day here has breaks, a walk and a time to stop.</p></div>
       <div><h3>Honest about estimates.</h3><p>Fitness age, energy reserve and stress are Ojana's estimates, and say so. Ojana isn't a medical device, so trust how you feel.</p></div>
       <div><h3>Private by design.</h3><p>No account and no server. Your readings stay on your iPhone and Apple Watch, and Ojana never sends your health readings to us or anyone else. <a href="/privacy.html">Read the privacy policy.</a></p></div>
     </div>
@@ -133,7 +158,7 @@
 </section>
 <section class="sky closing center">
   <div class="wrap stack">
-    <h2>Better workdays, <em>not longer ones.</em></h2>
+    <h2>Win the workday. <em>Keep the evening.</em></h2>
     <p class="lede">Coming soon to iPhone and Apple Watch.</p>
     <div class="buttons"><a class="btn gold" href="mailto:hello@ojana.app?subject=Ojana%20beta">Ask to join the beta</a></div>
   </div>
@@ -144,7 +169,7 @@
     <div class="top">
       <div>
         <a class="wordmark" href="/"><img src="/assets/apple-touch-icon.png" alt="" width="34" height="34">Ojana</a>
-        <p class="say">Know your energy.<br>Plan a better workday.</p>
+        <p class="say">Excel at work.<br>Thrive in life.</p>
       </div>
       <div>
         <h3>Help</h3>
