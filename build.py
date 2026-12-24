@@ -259,6 +259,21 @@ home = f"""<section class="sunrise">
     </div>
   </div>
 </section>
+<section class="day-band" id="without-a-watch">
+  <div class="wrap day-grid">
+    <div class="day-copy">
+      <span class="label">Without a watch</span>
+      <h2>No watch? Your iPhone is enough to start.</h2>
+      <p class="lede">{APP} estimates your sleep from when your iPhone was still, and plans around your calendar.</p>
+      <h3>Say how rested you feel.</h3><p>One tap each morning: Rested, Okay or Worn out. Your answer and your sleep set how hard the day should be.</p>
+      <h3>Check your energy as you go.</h3><p>After three meetings in a row, {APP} asks how your energy is, and can offer a two-minute reset or lighter tasks.</p>
+      <h3>Add a watch any time.</h3><p>Recovery and signs of stress need a watch, ring or band. When you start wearing one, those readings join in, and your history stays.</p>
+    </div>
+    <div class="devices single" role="img" aria-label="Today without a watch: about 7 hours 20 minutes of sleep, estimated by the iPhone, the answer Rested, and what today is good for">
+      <div class="phone front"><img src="/assets/screen-no-watch.jpg" alt="" width="417" height="911" loading="lazy"></div>
+    </div>
+  </div>
+</section>
 <section id="research">
   <div class="wrap">
     <div class="center stack"><span class="label">Built on research</span><h2>Every suggestion has a reason.</h2><p class="lede">The studies are linked here and in the app's Help.</p></div>
@@ -279,7 +294,8 @@ home = f"""<section class="sunrise">
 <section>
   <div class="narrow">
     <div class="center stack faq-head"><h2>Questions</h2>{FEATHER}</div>
-    <details><summary>What do I need?</summary><p>An iPhone, and an Apple Watch for the most complete read. Every reading comes from Apple Health. An Oura ring or a Garmin watch that saves to Apple Health gives you sleep, heart rate, check-ins and the plan, without heart rate variability or cardio fitness.</p></details>
+    <details><summary>What do I need?</summary><p>An iPhone with iOS 18 or later. An Apple Watch gives you the most, including signs of stress as they happen. An Oura ring or Garmin watch works through Apple Health for sleep, heart rate and your plan, without heart rate variability or cardio fitness.</p></details>
+    <details><summary>Does it work without a watch?</summary><p>Yes. Your iPhone estimates your sleep, and you say how rested you feel. In a <a href="https://doi.org/10.1002/job.541">study of 99 workers</a>, feeling recovered in the morning went with a better day's work, so your answer helps set how hard the day is. Recovery and stress need a watch or ring, so they're hidden.</p></details>
     <details><summary>What does {APP} do that my watch doesn't?</summary><p>Your watch measures your body. {APP} sets those readings beside your calendar and plans your workday from both: when to focus, when to meet, when to take a break and when to stop.</p></details>
     <details><summary>How does {APP} know my energy?</summary><p>It's an estimate. It starts each morning from your sleep and overnight readings. Hours awake, meetings, stress and moving use it up, and rest and naps top it up.</p></details>
     <details><summary>Does {APP} move my meetings?</summary><p>No. {APP} plans around your calendar. It may suggest a better time for a meeting, and the meeting moves only when you say yes. {APP} shows you any change to your calendar first. If you set the meeting up, your calendar tells the people invited.</p></details>
