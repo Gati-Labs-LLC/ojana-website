@@ -166,7 +166,7 @@ home = f"""<section class="sunrise">
     <div class="hero-copy">
       <span class="label">{APP}, for iPhone and Apple Watch</span>
       <h1>Better habits, <em>built into your day.</em></h1>
-      <p class="lede">{APP} reads your sleep, energy and calendar, then suggests a good time for focus, meetings, exercise and rest. Nothing goes on your calendar until you say yes.</p>
+      <p class="lede">Focus, exercise, rest, or a habit of your own, such as reading or calling family. {APP} reads your sleep, energy and calendar, then suggests a good time for each. Nothing goes on your calendar until you say yes.</p>
       <div class="buttons">{cta}<a class="btn line" href="#how">See how it works</a></div>
       <div class="facts"><span>{facts_first}</span><span>iPhone and Apple Watch</span><span>No account</span></div>
     </div>
@@ -205,6 +205,7 @@ home = f"""<section class="sunrise">
         <ul>
           <li><b>Exercise at a time that fits you.</b><span>{APP} finds an open time you like, clear of your best work hours and your bedtime. After a hard night, the session is easier.</span></li>
           <li><b>Evenings that are yours.</b><span>A time to stop work, and about how much energy you'll have left when you do.</span></li>
+          <li><b>Habits of your own.</b><span>Read, stretch, practice, call family. Add any habit, and {APP} looks for a good time for it around your day.</span></li>
           <li><b>Habits that help you recover.</b><span>A last coffee time, a steady bedtime and a gentle alarm. Try one change for two weeks and see whether it helped your sleep.</span></li>
         </ul>
       </div>
@@ -343,7 +344,7 @@ support = page_head("Support", "We're glad to help.", "Write to us any time.") +
 not_found = page_head("Page not found", "This page isn't here.", 'The link may be old. <a href="/">Go to the home page</a>.')
 
 pages = {
-    "index.html": (f"{APP}: better habits, built into your day", f"{APP} reads your sleep, energy and calendar, then suggests a good time for focus, meetings, exercise and rest. For iPhone and Apple Watch.", home),
+    "index.html": (f"{APP}: better habits, built into your day", f"{APP} reads your sleep, energy and calendar, then suggests a good time for focus, exercise, rest and habits of your own. For iPhone and Apple Watch.", home),
     "privacy.html": (f"{APP}: Privacy policy", f"What {APP} reads, keeps and shares. No account, no server, no advertising.", legal_page("privacy-policy.md", "Privacy")),
     "terms.html": (f"{APP}: Terms", f"{APP} uses Apple's Standard End User License Agreement, with a few short terms. Made by {MAKER}.", legal_page("terms-of-use.md", "Terms")),
     "support.html": (f"{APP}: Support", f"Help with {APP}, and how to contact us.", support),
