@@ -1,6 +1,6 @@
 # Ojana: Terms of use
 
-_Effective December 25, 2026. Version ojana-2026-12-25-eula._
+_Effective December 26, 2026. Version ojana-2026-12-26e-eula._
 
 ## Apple’s license
 
@@ -18,9 +18,9 @@ You must be 18 or older to use Ojana.
 
 Some of Ojana needs Ojana Plus, which can start with a free trial. The price, the length and any free trial are shown before you agree. Apple charges your Apple account when you confirm or, with a free trial, when the trial ends. The subscription renews automatically until you cancel, so cancel at least 24 hours before the trial or the current period ends. You can cancel any time in your iPhone’s Settings: tap your name, then Subscriptions. Deleting the app doesn’t cancel it. Apple handles payments and refunds, at https://reportaproblem.apple.com.
 
-## Work calendars
+## Connected calendars
 
-Connect a work calendar only if your employer allows it. Microsoft’s and Google’s own terms apply to their services.
+If an account belongs to your employer or school, connect it only if they allow it. Microsoft’s and Google’s own terms apply to their services.
 
 ## Other apps
 
