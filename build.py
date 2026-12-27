@@ -66,7 +66,7 @@ def page(filename, title, description, body):
     <div class="top">
       <div>
         <a class="wordmark" href="/"><img src="/assets/apple-touch-icon.png" alt="" width="34" height="34">{APP}</a>
-        <p class="say">Excel at work.<br>Thrive in life.</p>
+        <p class="say">Better habits,<br>built into your day.</p>
       </div>
       <div>
         <h3>Help</h3>
@@ -146,7 +146,7 @@ else:
 # The seven mechanisms (CLAUDE.md), each with the study the app's own FAQ links.
 RESEARCH = [
     ("Sleep sets how hard the day can be.", "After two weeks of six-hour nights, people focused as badly as if they'd been up all night. On a Yellow or Red morning, your plan is lighter.", "Van Dongen and colleagues, 2003", "https://doi.org/10.1093/sleep/26.2.117"),
-    ("Deep work goes in your best hours.", "Attention and memory change through the day with your body clock and how long you've been awake. Hard thinking goes where you're most alert.", "Schmidt and colleagues, 2007", "https://doi.org/10.1080/02643290701754158"),
+    ("Focused work goes in your best hours.", "Attention and memory change through the day with your body clock and how long you've been awake. Hard thinking goes where you're most alert.", "Schmidt and colleagues, 2007", "https://doi.org/10.1080/02643290701754158"),
     ("Stress gets a two-minute reset.", "When your watch shows signs of stress and you're free, it offers two minutes of slow breathing, then asks how you feel. Slow sighing breaths lifted people's mood.", "Balban and colleagues, 2023", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/"),
     ("Short breaks keep you fresher.", "Across 22 studies, breaks of up to 10 minutes left people less tired and more energetic. After three meetings in a row, your plan finds one.", "Albulescu and colleagues, 2022", "https://doi.org/10.1371/journal.pone.0272460"),
     ("Every day has a stopping point.", "Across 86 studies, people who switched off from work after hours slept better and were less exhausted. Each day gets a time to stop, and late meetings count against it.", "Wendsche and Lohmann-Haislah, 2017", "https://doi.org/10.3389/fpsyg.2016.02072"),
@@ -165,8 +165,8 @@ home = f"""<section class="sunrise">
   <div class="wrap sunrise-grid">
     <div class="hero-copy">
       <span class="label">{APP}, for iPhone and Apple Watch</span>
-      <h1>Excel at work. <em>Thrive in life.</em></h1>
-      <p class="lede">Wake up knowing when you'll be at your best. {APP} finds your hours for deep work and meetings, and keeps room for exercise, recovery and the people you love.</p>
+      <h1>Better habits, <em>built into your day.</em></h1>
+      <p class="lede">Focus, exercise, rest, or a habit of your own, such as reading or calling family. {APP} reads your sleep, energy and calendar, then suggests a good time for each. Nothing goes on your calendar until you say yes.</p>
       <div class="buttons">{cta}<a class="btn line" href="#how">See how it works</a></div>
       <div class="facts"><span>{facts_first}</span><span>iPhone and Apple Watch</span><span>No account</span></div>
     </div>
@@ -175,7 +175,7 @@ home = f"""<section class="sunrise">
 </section>
 <section class="morning">
   <div class="wrap hero-grid">
-    <div class="devices" role="img" aria-label="{APP}'s Today and Plan screens: well recovered with 92% energy left, and a hummingbird on the line of the day's energy, with deep work and meetings under it">
+    <div class="devices" role="img" aria-label="{APP}'s Today and Plan screens: well recovered with 92% energy left, and a hummingbird on the line of the day's energy, with focused work and meetings under it">
       <div class="phone back"><img src="/assets/screen-plan-dark.jpg" alt="" width="552" height="1200"></div>
       <div class="phone front"><img src="/assets/screen-today-light.jpg" alt="" width="552" height="1200"></div>
     </div>
@@ -183,7 +183,7 @@ home = f"""<section class="sunrise">
       <span class="label">Every morning</span>
       <h2>See what today is good for.</h2>
       <p class="lede">{APP} reads your sleep and recovery, looks at your calendar, and gives you one clear plan.</p>
-      <div class="from">{FEATHER}<span><small>Today</small>You're well recovered. Deep work fits 9:30 to 11:00 AM. You'll have about 57% of your energy left when you stop at 6:15 PM.</span></div>
+      <div class="from">{FEATHER}<span><small>Today</small>You're well recovered. Focused work fits 9:30 to 11:00 AM. You'll have about 57% of your energy left when you stop at 6:15 PM.</span></div>
       <p class="lede">After a rough night, the plan is lighter, so you can still do good work and leave time to recover.</p>
     </div>
   </div>
@@ -195,7 +195,7 @@ home = f"""<section class="sunrise">
       <div>
         <span class="label">At work</span><h3 class="big">Bring your best to what matters most.</h3>
         <ul>
-          <li><b>Deep work at your sharpest.</b><span>See your best hours each day, and protect them on your calendar.</span></li>
+          <li><b>Focused work at your sharpest.</b><span>See your best hours each day, and add them to your calendar when you like the plan.</span></li>
           <li><b>Key meetings when you're steady.</b><span>{APP} finds a good time for a new one, and suggests a better time for one that drains you.</span></li>
           <li><b>Recovery between the hard parts.</b><span>Short breaks, a walk, and a two-minute reset when your watch shows signs of stress.</span></li>
         </ul>
@@ -205,7 +205,8 @@ home = f"""<section class="sunrise">
         <ul>
           <li><b>Exercise at a time that fits you.</b><span>{APP} finds an open time you like, clear of your best work hours and your bedtime. After a hard night, the session is easier.</span></li>
           <li><b>Evenings that are yours.</b><span>A time to stop work, and about how much energy you'll have left when you do.</span></li>
-          <li><b>Habits that help you recover.</b><span>A last coffee time, a steady bedtime and a gentle wake. Try one change for two weeks and see whether it helped your sleep.</span></li>
+          <li><b>Habits of your own.</b><span>Read, stretch, practice, call family. Add any habit, and {APP} looks for a good time for it around your day.</span></li>
+          <li><b>Habits that help you recover.</b><span>A last coffee time, a steady bedtime and a gentle alarm. Try one change for two weeks and see whether it helped your sleep.</span></li>
         </ul>
       </div>
     </div>
@@ -214,10 +215,11 @@ home = f"""<section class="sunrise">
 <section class="panel day-band" id="calendar">
   <div class="wrap day-grid">
     <div class="day-copy">
-      <span class="label">On your own calendar</span>
-      <h2>Your best hours, on the calendar you already use.</h2>
-      <p class="lede">Turn on time slots, and {APP} marks the next 5 workdays. Nothing about your health goes on them.</p>
-      <h3>See your best times.</h3><p>Good for deep work, Good for meetings, Good for tasks and Personal time. The time slots show as free, so people can still book you. You can make any slot block your time.</p>
+      <span class="label">You're always in control</span>
+      <h2>Your calendar changes only when you say yes.</h2>
+      <p class="lede">{APP} shows you every change first. You choose what to add, and whether it shows as busy or free.</p>
+      <h3>See the list.</h3><p>Focused work, a walk, a break, exercise: each one has a checkbox. Uncheck what you don't want, then add the rest in one tap. Undo takes it all back.</p>
+      <h3>See your best times.</h3><p>Turn on time slots to see good times for focused work, meetings and tasks on your own calendar. New ones wait for your yes, too.</p>
       <h3>Find a time.</h3><p>Say what a meeting is for and how long it is. {APP} suggests up to three times that suit your energy, then opens a new event with the time filled in. You add the people.</p>
       <h3>Move what drains you.</h3><p>When a demanding meeting lands in your afternoon dip, {APP} suggests a better time and says why. A meeting moves only when you say yes.</p>
     </div>
@@ -231,14 +233,14 @@ home = f"""<section class="sunrise">
     <div class="day-copy">
       <span class="label">Your day</span>
       <h2>A plan worth following.</h2>
-      <p class="lede">Your workday, hour by hour. Tap any part to see why it's there.</p>
+      <p class="lede">Your day, hour by hour. Tap any part to see why it's there.</p>
       <ol class="day-list">
-        <li><time>9:30</time><span class="dot deep"></span><div><b>Deep work, 90 minutes</b><span>In your best hours</span></div></li>
+        <li><time>9:30</time><span class="dot deep"></span><div><b>Focused work, 90 minutes</b><span>In your best hours</span></div></li>
         <li><time>1:30</time><span class="dot walk"></span><div><b>Walk, 10 minutes</b><span>In your afternoon dip</span></div></li>
         <li><time>6:15</time><span class="dot stop"></span><div><b>Stop work</b><span>So your mind has time to switch off</span></div></li>
       </ol>
     </div>
-    <div class="devices single" role="img" aria-label="Good times today: deep work 9:30 to 11:00 AM and meetings 3:00 to 5:00 PM, with the week ahead under them">
+    <div class="devices single" role="img" aria-label="Good times today: focused work 9:30 to 11:00 AM and meetings 3:00 to 5:00 PM, with the week ahead under them">
       <div class="phone front"><img src="/assets/screen-good-times.jpg" alt="" width="552" height="1200" loading="lazy"></div>
     </div>
   </div>
@@ -251,9 +253,9 @@ home = f"""<section class="sunrise">
       <p class="lede">The evening shapes how you'll show up in the morning.</p>
       <h3>A last coffee time.</h3><p>Log a drink in a tap. {APP} shows about how much caffeine is still in your system, and when to have your last coffee.</p>
       <h3>A bedtime that fits tomorrow.</h3><p>It's counted back from tomorrow's first meeting and the sleep you need.</p>
-      <h3>A gentle wake.</h3><p>Pick the latest time to get up. Your Apple Watch wakes you if you stir in the 25 minutes before.</p>
+      <h3>A gentle alarm.</h3><p>Pick the latest time to get up. Your Apple Watch wakes you if you stir in the 25 minutes before.</p>
     </div>
-    <div class="devices" role="img" aria-label="{APP}'s Body screen, with a week of recovery colors, and its Habits screen, with the gentle wake and caffeine">
+    <div class="devices" role="img" aria-label="{APP}'s Body screen, with a week of recovery colors, and its Habits screen, with the gentle alarm and caffeine">
       <div class="phone back"><img src="/assets/screen-body-light.jpg" alt="" width="552" height="1200" loading="lazy"></div>
       <div class="phone front"><img src="/assets/screen-habits-light.jpg" alt="" width="552" height="1200" loading="lazy"></div>
     </div>
@@ -263,8 +265,9 @@ home = f"""<section class="sunrise">
   <div class="wrap day-grid">
     <div class="day-copy">
       <span class="label">Without a watch</span>
-      <h2>No watch? Your iPhone is enough to start.</h2>
+      <h2>No watch? Your iPhone is enough.</h2>
       <p class="lede">{APP} estimates your sleep from when your iPhone was still, and plans around your calendar.</p>
+      <h3>Build any habit.</h3><p>Choose one, or add your own. {APP} looks for a good time around your calendar, and you mark it done with a tap.</p>
       <h3>Say how rested you feel.</h3><p>One tap each morning: Rested, Okay or Worn out. Your answer and your sleep set how hard the day should be.</p>
       <h3>Check your energy as you go.</h3><p>After three meetings in a row, {APP} asks how your energy is, and can offer a two-minute reset or lighter tasks.</p>
       <h3>Add a watch any time.</h3><p>Recovery and signs of stress need a watch, ring or band. When you start wearing one, those readings join in, and your history stays.</p>
@@ -296,14 +299,14 @@ home = f"""<section class="sunrise">
     <div class="center stack faq-head"><h2>Questions</h2>{FEATHER}</div>
     <details><summary>What do I need?</summary><p>An iPhone with iOS 18 or later. An Apple Watch gives you the most, including signs of stress as they happen. An Oura ring or Garmin watch works through Apple Health for sleep, heart rate and your plan, without heart rate variability or cardio fitness.</p></details>
     <details><summary>Does it work without a watch?</summary><p>Yes. Your iPhone estimates your sleep, and you say how rested you feel. In a <a href="https://doi.org/10.1002/job.541">study of 99 workers</a>, feeling recovered in the morning went with a better day's work, so your answer helps set how hard the day is. Recovery and stress need a watch or ring, so they're hidden.</p></details>
-    <details><summary>What does {APP} do that my watch doesn't?</summary><p>Your watch measures your body. {APP} sets those readings beside your calendar and plans your workday from both: when to focus, when to meet, when to take a break and when to stop.</p></details>
+    <details><summary>What does {APP} do that my watch doesn't?</summary><p>Your watch measures your body. {APP} sets those readings beside your calendar and plans your day from both: when to focus, when to meet, when to take a break and when to stop.</p></details>
     <details><summary>How does {APP} know my energy?</summary><p>It's an estimate. It starts each morning from your sleep and overnight readings. Hours awake, meetings, stress and moving use it up, and rest and naps top it up.</p></details>
-    <details><summary>Does {APP} move my meetings?</summary><p>No. {APP} plans around your calendar. It may suggest a better time for a meeting, and the meeting moves only when you say yes. {APP} shows you any change to your calendar first. If you set the meeting up, your calendar tells the people invited.</p></details>
-    <details><summary>What can other people see on my calendar?</summary><p>Only the name and time of each time slot, such as Good for deep work, if your calendar is shared with them. Nothing about your sleep, energy or stress goes on your calendar. Time slots are off until you turn them on.</p></details>
-    <details><summary>Why do my time slots move?</summary><p>Each morning, {APP} may move that day's time slots to match your energy. That's why it plans only 5 workdays ahead. A time slot you move or delete yourself stays as you left it.</p></details>
+    <details><summary>Will {APP} change my calendar?</summary><p>Only when you say yes. {APP} shows you every change first, and you choose which ones to make. It may suggest a better time for a meeting, and that waits for your yes, too. If you set the meeting up, your calendar tells the people invited.</p></details>
+    <details><summary>What can other people see on my calendar?</summary><p>Only the name and time of each time slot, such as Good for focused work, if your calendar is shared with them. Nothing about your sleep, energy or stress goes on your calendar. Time slots are off until you turn them on.</p></details>
+    <details><summary>Will my time slots change by themselves?</summary><p>No. Each morning, {APP} may suggest new times for that day, to match your energy. They wait in the app until you see the list and say yes. A time slot you move or delete yourself stays as you left it.</p></details>
     <details><summary>Does {APP} need my contacts?</summary><p>No. You add people to a meeting in your own calendar. From the calendars you choose, {APP} keeps only how many people are invited, not who they are.</p></details>
     <details><summary>What about workouts?</summary><p>{APP} sizes and times a session to how you recovered, then opens the app made for it: runs in Gladmile, strength and Flow in Quiet Fitness, anything else in Apple's Workout app. The result comes back through Apple Health.</p></details>
-    <details><summary>Does it work with Outlook and Google Calendar?</summary><p>Yes. {APP} reads the calendars already on your iPhone, and can also connect a Microsoft 365 or Google work calendar. You sign in on their own page, so {APP} never sees your password.</p></details>
+    <details><summary>Does it work with Outlook and Google Calendar?</summary><p>Yes. {APP} reads the calendars already on your iPhone, and can also connect a Microsoft 365 or Google calendar. You sign in on their own page, so {APP} never sees your password.</p></details>
     <details><summary>Where does my data go?</summary><p>Your readings stay on your iPhone and Apple Watch. What you log, your settings and each morning's color can go into your own iCloud Backup, and you can switch that off. Only the blocks and time slots you add go on your calendar, and they say nothing about your health.</p></details>
     <details><summary>Is this medical advice?</summary><p>No. {APP} is for everyday wellbeing. Its readings and plans are estimates and can be wrong. If you're worried about your health, talk to a doctor.</p></details>
     <details><summary>When can I get it?</summary><p>{when}</p></details>
@@ -312,7 +315,7 @@ home = f"""<section class="sunrise">
 </section>
 <section class="sky closing center">
   <div class="wrap stack">
-    <h2>Win the workday. <em>Keep the evening.</em></h2>
+    <h2>Excel at work. <em>Thrive in life.</em></h2>
     <p class="lede">{closing_line}</p>
     <div class="buttons">{cta}</div>
   </div>
@@ -328,13 +331,13 @@ support = page_head("Support", "We're glad to help.", "Write to us any time.") +
 </div>
 <h2>A reading is missing.</h2>
 <p>{APP} reads Apple Health, so a reading shows once your watch has synced it. Some take a few minutes, and overnight ones need a night's wear. If one never comes, open {APP}'s Settings, then Apple Health access. For fitness, turn on Cardio Fitness, Biological Sex and Date of Birth.</p>
-<h2>How do I connect a work calendar?</h2>
-<p>{APP} reads the calendars on your iPhone, and can also connect a Microsoft 365 or Google work calendar. You sign in on Microsoft's or Google's own page, so {APP} never sees your password. Connect a work calendar only if your employer allows it.</p>
+<h2>How do I connect a Google or Outlook calendar?</h2>
+<p>{APP} reads the calendars on your iPhone, and can also connect a Microsoft 365 or Google calendar. You sign in on Microsoft's or Google's own page, so {APP} never sees your password. If an account belongs to your employer or school, connect it only if they allow it.</p>
 <h2>What happens when I get a new iPhone?</h2>
-<p>Restore it from your iCloud Backup, then set up {APP}. Your history, each morning's color and your settings come back. Apple Health readings aren't in {APP}'s backup. {APP} reads them again, so keep Health turned on in your iPhone's Settings, under your name, then iCloud. Then sign in to your work calendar again.</p>
+<p>Restore it from your iCloud Backup, then set up {APP}. Your history, each morning's color and your settings come back. Apple Health readings aren't in {APP}'s backup. {APP} reads them again, so keep Health turned on in your iPhone's Settings, under your name, then iCloud. Then sign in to your Google or Outlook calendar again.</p>
 <p>No iCloud Backup? Export everything to a file in {APP}'s Settings, then import it on the new iPhone.</p>
 <h2>How do I delete my data?</h2>
-<p>Use Delete everything in the app's settings. It removes everything {APP} keeps on your iPhone, including its nightly copies and any work calendar sign-in. What {APP} saved to Apple Health stays there until you delete it in the Health app. The <a href="/privacy.html">privacy policy</a> has the details.</p>
+<p>Use Delete everything in the app's settings. It removes everything {APP} keeps on your iPhone, including its nightly copies and any calendar sign-in. What {APP} saved to Apple Health stays there until you delete it in the Health app. The <a href="/privacy.html">privacy policy</a> has the details.</p>
 <h2>Who makes {APP}?</h2>
 <p>{MAKER}, a New York limited liability company. Write to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 </div>"""
@@ -342,7 +345,7 @@ support = page_head("Support", "We're glad to help.", "Write to us any time.") +
 not_found = page_head("Page not found", "This page isn't here.", 'The link may be old. <a href="/">Go to the home page</a>.')
 
 pages = {
-    "index.html": (f"{APP}: excel at work, thrive in life", f"{APP} finds your best hours for deep work and meetings, and makes room for exercise, recovery and sleep. For iPhone and Apple Watch.", home),
+    "index.html": (f"{APP}: better habits, built into your day", f"{APP} reads your sleep, energy and calendar, then suggests a good time for focus, exercise, rest and habits of your own. For iPhone and Apple Watch.", home),
     "privacy.html": (f"{APP}: Privacy policy", f"What {APP} reads, keeps and shares. No account, no server, no advertising.", legal_page("privacy-policy.md", "Privacy")),
     "terms.html": (f"{APP}: Terms", f"{APP} uses Apple's Standard End User License Agreement, with a few short terms. Made by {MAKER}.", legal_page("terms-of-use.md", "Terms")),
     "support.html": (f"{APP}: Support", f"Help with {APP}, and how to contact us.", support),
