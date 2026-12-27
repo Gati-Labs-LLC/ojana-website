@@ -199,6 +199,27 @@ home = f"""<section class="sunrise">
     </div>
   </div>
 </section>
+<section class="dawn day-band" id="energy">
+  <div class="wrap day-grid">
+    <div class="day-copy">
+      <span class="label">Energy points</span>
+      <h2>Good habits give you an energy boost.</h2>
+      <p class="lede">{APP} shows your energy as points out of 100. Your sleep sets where you start, and your day uses it up. Each good habit adds some back.</p>
+      <h3>Encouragement, never pressure.</h3><p>There are no streaks, and you never lose points for missing a habit. You can add up to 15 points a day.</p>
+      <h3>Honest about what it is.</h3><p>Energy boosts are here to encourage you. They aren't a measurement.</p>
+    </div>
+    <div>
+      <ol class="day-list points">
+        <li><b>Workout</b><span>+5</span></li>
+        <li><b>Walk</b><span>+3</span></li>
+        <li><b>Asleep on time</b><span>+3</span></li>
+        <li><b>Reading</b><span>+2</span></li>
+        <li><b>A habit of your own</b><span>+2</span></li>
+        <li><b>Short break, or a glass of water</b><span>+1</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
 <section class="panel day-band" id="calendar">
   <div class="wrap day-grid">
     <div class="day-copy">
@@ -223,9 +244,9 @@ home = f"""<section class="sunrise">
       <p class="lede">Your day, hour by hour. Tap any part to see why it's there.</p>
       <ol class="day-list">
         <li><time>9:30</time><span class="dot deep"></span><div><b>Focused work, 90 minutes</b><span>In your best hours</span></div></li>
-        <li><time>1:30</time><span class="dot walk"></span><div><b>Walk, 10 minutes</b><span>In your afternoon dip</span></div></li>
+        <li><time>1:30</time><span class="dot walk"></span><div><b>Walk, 10 minutes</b><span>In your afternoon dip, for 3 energy points</span></div></li>
         <li><time>6:15</time><span class="dot stop"></span><div><b>Stop work</b><span>So your mind has time to switch off</span></div></li>
-        <li><time>9:00</time><span class="dot walk"></span><div><b>Read, 20 minutes</b><span>A habit of your own, before bed</span></div></li>
+        <li><time>9:00</time><span class="dot walk"></span><div><b>Read, 20 minutes</b><span>Before bed, for 2 energy points</span></div></li>
       </ol>
     </div>
     <div class="devices single" role="img" aria-label="One day in Plan: focused work suggested at 9:30 AM, and a budget review with a better time after the afternoon dip">
@@ -291,8 +312,8 @@ home = f"""<section class="sunrise">
   <div class="wrap">
     <div class="center"><span class="label">What {APP} stands for</span></div>
     <div class="grid">
-      <div><h3>Fresher, not busier.</h3><p>No streaks and no pressure to do more. A good day here has breaks, a walk and a time to stop.</p></div>
-      <div><h3>Honest about estimates.</h3><p>Fitness age, energy reserve and stress are {APP}'s estimates, and say so. {APP} isn't a medical device, so trust how you feel.</p></div>
+      <div><h3>Fresher, not busier.</h3><p>No streaks, no lost points and no pressure to do more. A good day here has breaks, a walk and a time to stop.</p></div>
+      <div><h3>Honest about estimates.</h3><p>Fitness age, energy and stress are {APP}'s estimates, and energy boosts are encouragement. The app says so. {APP} isn't a medical device, so trust how you feel.</p></div>
       <div><h3>Private by design.</h3><p>No account and no server. Your readings stay on your iPhone and Apple Watch, and {APP} never sends your health readings to us or anyone else. <a href="/privacy.html">Read the privacy policy.</a></p></div>
     </div>
   </div>
@@ -300,11 +321,12 @@ home = f"""<section class="sunrise">
 <section>
   <div class="narrow">
     <div class="center stack faq-head"><h2>Questions</h2>{FEATHER}</div>
-    <details><summary>What does {APP} do?</summary><p>{APP} helps you build good habits, for work and for life. Pick a habit, and it suggests a time that suits your energy and your calendar. It also finds good times for focused work and meetings. Nothing goes on your calendar until you say yes.</p></details>
+    <details><summary>What does {APP} do?</summary><p>{APP} helps you build good habits, for work and for life. Pick a habit, and it suggests a time that suits your energy and your calendar. Each one you do gives you an energy boost. {APP} also finds good times for focused work and meetings. Nothing goes on your calendar until you say yes.</p></details>
     <details><summary>What do I need?</summary><p>An iPhone with iOS 18 or later is all you need. An Apple Watch adds more, like signs of stress as they happen. An Oura ring or Garmin watch works through Apple Health for sleep, heart rate and your plan, without heart rate variability or cardio fitness.</p></details>
     <details><summary>Does it work without a watch?</summary><p>Yes. Your iPhone estimates your sleep, and you say how rested you feel. In a <a href="https://doi.org/10.1002/job.541">study of 99 workers</a>, feeling recovered in the morning went with a better day's work, so your answer helps set how hard the day is. Recovery and stress need a watch or ring, so they're hidden.</p></details>
     <details><summary>What does {APP} do that my watch doesn't?</summary><p>Your watch measures your body. {APP} sets those readings beside your calendar and plans your day from both: when to focus, when to meet, when to take a break and when to stop.</p></details>
-    <details><summary>How does {APP} know my energy?</summary><p>It's an estimate. It starts each morning from your sleep and overnight readings. Hours awake, meetings, stress and moving use it up, and rest and naps top it up.</p></details>
+    <details><summary>How does {APP} know my energy?</summary><p>It's an estimate, in points out of 100. It starts each morning from your sleep, and from your overnight readings if you wear a watch or ring. Hours awake, meetings and stress use it up. Good habits, naps and body scans add to it.</p></details>
+    <details><summary>How do energy points work?</summary><p>Good habits add energy points, such as 5 for a workout, 3 for a walk and 1 for a short break. You can add up to 15 a day, and you never lose points for missing a habit. Energy boosts are here to encourage you. They aren't a measurement, and the values are {APP}'s own choice.</p></details>
     <details><summary>Will {APP} change my calendar?</summary><p>Only when you say yes. {APP} shows you every change first, and you choose which ones to make. It may suggest a better time for a meeting, and that waits for your yes, too. If you set the meeting up, your calendar tells the people invited.</p></details>
     <details><summary>What can other people see on my calendar?</summary><p>Only the name and time of each time slot, such as Good for focused work, if your calendar is shared with them. Nothing about your sleep, energy or stress goes on your calendar. Time slots are off until you turn them on.</p></details>
     <details><summary>Will my time slots change by themselves?</summary><p>No. Each morning, {APP} may suggest new times for that day, to match your energy. They wait in the app until you see the list and say yes. A time slot you move or delete yourself stays as you left it.</p></details>
