@@ -143,8 +143,9 @@ else:
     closing_line = "Coming soon to iPhone and Apple Watch."
     facts_first = "Coming soon"
 
-# The seven mechanisms (CLAUDE.md), each with the study the app's own FAQ links.
+# Choosing a time, then the seven mechanisms (CLAUDE.md), each with the study the app's own FAQ links.
 RESEARCH = [
+    ("Choosing a time helps you follow through.", f"Across 94 studies, people who planned when and where they'd do something were more likely to reach their goals. So {APP} suggests a time for each habit, not only a reminder.", "Gollwitzer and Sheeran, 2006", "https://doi.org/10.1016/S0065-2601(06)38002-1"),
     ("Sleep sets how hard the day can be.", "After two weeks of six-hour nights, people focused as badly as if they'd been up all night. On a Yellow or Red morning, your plan is lighter.", "Van Dongen and colleagues, 2003", "https://doi.org/10.1093/sleep/26.2.117"),
     ("Focused work goes in your best hours.", "Attention and memory change through the day with your body clock and how long you've been awake. Hard thinking goes where you're most alert.", "Schmidt and colleagues, 2007", "https://doi.org/10.1080/02643290701754158"),
     ("Stress gets a two-minute reset.", "When your watch shows signs of stress and you're free, it offers two minutes of slow breathing, then asks how you feel. Slow sighing breaths lifted people's mood.", "Balban and colleagues, 2023", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/"),
@@ -156,7 +157,7 @@ studies = [
     f'<div><h3>{title}</h3><p>{text}</p><p class="source"><a href="{link}">{source}</a></p></div>'
     for title, text, source, link in RESEARCH
 ]
-FIRST = (0, 1, 4)  # the three behind the page's promise: sleep, best hours, a stopping point
+FIRST = (0, 1, 2)  # the three behind the page's promise: a time for each habit, sleep, best hours
 research = "".join(studies[i] for i in FIRST)
 more_research = "".join(s for i, s in enumerate(studies) if i not in FIRST) + f'<div><h3>Check-ins, set beside your days.</h3><p>Say how you feel, and {APP} saves it to Apple Health as your State of Mind, then sets it beside your sleep and stress. What it finds is a pattern so far, never proof of a cause.</p></div>'
 
@@ -166,47 +167,33 @@ home = f"""<section class="sunrise">
     <div class="hero-copy">
       <span class="label">{APP}, for iPhone and Apple Watch</span>
       <h1>Better habits, <em>built into your day.</em></h1>
-      <p class="lede">Focus, exercise, rest, or a habit of your own, such as reading or calling family. {APP} reads your sleep, energy and calendar, then suggests a good time for each. Nothing goes on your calendar until you say yes.</p>
+      <p class="lede">Build good habits for work and for life, like focused work, exercise, reading or a better bedtime. {APP} suggests a time that suits your energy and your calendar. Nothing goes on your calendar until you say yes.</p>
       <div class="buttons">{cta}<a class="btn line" href="#how">See how it works</a></div>
-      <div class="facts"><span>{facts_first}</span><span>iPhone and Apple Watch</span><span>No account</span></div>
+      <div class="facts"><span>{facts_first}</span><span>An iPhone is all you need</span><span>No account</span></div>
     </div>
     <img class="bird" src="/assets/hummingbird.webp" alt="{APP}'s hummingbird, in flight at sunrise" width="767" height="985">
   </div>
 </section>
-<section class="morning">
-  <div class="wrap hero-grid">
-    <div class="devices" role="img" aria-label="{APP}'s Today and Plan screens: well recovered with 92% energy left, and a hummingbird on the line of the day's energy, with focused work and meetings under it">
-      <div class="phone back"><img src="/assets/screen-plan-dark.jpg" alt="" width="552" height="1200"></div>
-      <div class="phone front"><img src="/assets/screen-today-light.jpg" alt="" width="552" height="1200"></div>
-    </div>
-    <div class="hero-copy">
-      <span class="label">Every morning</span>
-      <h2>See what today is good for.</h2>
-      <p class="lede">{APP} reads your sleep and recovery, looks at your calendar, and gives you one clear plan.</p>
-      <div class="from">{FEATHER}<span><small>Today</small>You're well recovered. Focused work fits 9:30 to 11:00 AM. You'll have about 57% of your energy left when you stop at 6:15 PM.</span></div>
-      <p class="lede">After a rough night, the plan is lighter, so you can still do good work and leave time to recover.</p>
-    </div>
-  </div>
-</section>
 <section id="how">
   <div class="wrap">
-    <div class="center stack"><span class="label">Your best hours, for both</span><h2>Athletes plan around their recovery. Now you can, too.</h2><p class="lede">Work and life draw on the same energy. {APP} estimates yours from your sleep and your Apple Watch, and helps you spend it well on both.</p></div>
+    <div class="center stack"><span class="label">Good habits, for work and for life</span><h2>You pick the habit. {APP} finds the time.</h2><p class="lede">Start with one or two. {APP} looks at your energy and your calendar, then suggests one small step at a time.</p></div>
     <div class="halves">
       <div>
-        <span class="label">At work</span><h3 class="big">Bring your best to what matters most.</h3>
+        <span class="label">For work</span><h3 class="big">Bring your best to what matters most.</h3>
         <ul>
-          <li><b>Focused work at your sharpest.</b><span>See your best hours each day, and add them to your calendar when you like the plan.</span></li>
-          <li><b>Key meetings when you're steady.</b><span>{APP} finds a good time for a new one, and suggests a better time for one that drains you.</span></li>
-          <li><b>Recovery between the hard parts.</b><span>Short breaks, a walk, and a two-minute reset when your watch shows signs of stress.</span></li>
+          <li><b>Focused work in your best hours.</b><span>Time for one important task, when you're likely to think most clearly.</span></li>
+          <li><b>Meetings at a better time.</b><span>{APP} finds a good time for a new one, and suggests a better time for one that drains you.</span></li>
+          <li><b>Short breaks.</b><span>A walk, a glass of water or a two-minute reset between the hard parts.</span></li>
+          <li><b>A time to stop.</b><span>So your evening is yours.</span></li>
         </ul>
       </div>
       <div>
-        <span class="label">In life</span><h3 class="big">Have the energy to enjoy it.</h3>
+        <span class="label">For life</span><h3 class="big">Make time for what's good for you.</h3>
         <ul>
-          <li><b>Exercise at a time that fits you.</b><span>{APP} finds an open time you like, clear of your best work hours and your bedtime. After a hard night, the session is easier.</span></li>
-          <li><b>Evenings that are yours.</b><span>A time to stop work, and about how much energy you'll have left when you do.</span></li>
-          <li><b>Habits of your own.</b><span>Read, stretch, practice, call family. Add any habit, and {APP} looks for a good time for it around your day.</span></li>
-          <li><b>Habits that help you recover.</b><span>A last coffee time, a steady bedtime and a gentle alarm. Try one change for two weeks and see whether it helped your sleep.</span></li>
+          <li><b>Something of your own.</b><span>Read, learn, play music, call family. Add any habit, and {APP} looks for a good time for it.</span></li>
+          <li><b>Exercise at a time that fits you.</b><span>An open time you like, clear of your best work hours and your bedtime.</span></li>
+          <li><b>A better bedtime.</b><span>A time to wind down, set from tomorrow's first meeting and the sleep you need.</span></li>
+          <li><b>An earlier last coffee.</b><span>Try one change for two weeks, and see whether it helped your sleep.</span></li>
         </ul>
       </div>
     </div>
@@ -232,16 +219,32 @@ home = f"""<section class="sunrise">
   <div class="wrap day-grid">
     <div class="day-copy">
       <span class="label">Your day</span>
-      <h2>A plan worth following.</h2>
+      <h2>Room for work, and for you.</h2>
       <p class="lede">Your day, hour by hour. Tap any part to see why it's there.</p>
       <ol class="day-list">
         <li><time>9:30</time><span class="dot deep"></span><div><b>Focused work, 90 minutes</b><span>In your best hours</span></div></li>
         <li><time>1:30</time><span class="dot walk"></span><div><b>Walk, 10 minutes</b><span>In your afternoon dip</span></div></li>
         <li><time>6:15</time><span class="dot stop"></span><div><b>Stop work</b><span>So your mind has time to switch off</span></div></li>
+        <li><time>9:00</time><span class="dot walk"></span><div><b>Read, 20 minutes</b><span>A habit of your own, before bed</span></div></li>
       </ol>
     </div>
     <div class="devices single" role="img" aria-label="Good times today: focused work 9:30 to 11:00 AM and meetings 3:00 to 5:00 PM, with the week ahead under them">
       <div class="phone front"><img src="/assets/screen-good-times.jpg" alt="" width="552" height="1200" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+<section class="morning">
+  <div class="wrap hero-grid">
+    <div class="devices" role="img" aria-label="{APP}'s Today and Plan screens: well recovered with 92% energy left, and a hummingbird on the line of the day's energy, with focused work and meetings under it">
+      <div class="phone back"><img src="/assets/screen-plan-dark.jpg" alt="" width="552" height="1200"></div>
+      <div class="phone front"><img src="/assets/screen-today-light.jpg" alt="" width="552" height="1200"></div>
+    </div>
+    <div class="hero-copy">
+      <span class="label">Every morning</span>
+      <h2>A day that fits how you slept.</h2>
+      <p class="lede">After a good night, {APP} makes the most of your best hours. After a rough one, it plans a lighter day.</p>
+      <div class="from">{FEATHER}<span><small>Today</small>You're well recovered. Focused work fits 9:30 to 11:00 AM. You'll have about 57% of your energy left when you stop at 6:15 PM.</span></div>
+      <p class="lede">Your iPhone estimates your sleep. An Apple Watch adds your overnight recovery.</p>
     </div>
   </div>
 </section>
@@ -253,24 +256,24 @@ home = f"""<section class="sunrise">
       <p class="lede">The evening shapes how you'll show up in the morning.</p>
       <h3>A last coffee time.</h3><p>Log a drink in a tap. {APP} shows about how much caffeine is still in your system, and when to have your last coffee.</p>
       <h3>A bedtime that fits tomorrow.</h3><p>It's counted back from tomorrow's first meeting and the sleep you need.</p>
-      <h3>A gentle alarm.</h3><p>Pick the latest time to get up. Your Apple Watch wakes you if you stir in the 25 minutes before.</p>
+      <h3>A gentle alarm.</h3><p>Pick the latest time to get up. Wear an Apple Watch to bed, and it wakes you if you stir in the 25 minutes before.</p>
     </div>
     <div class="devices" role="img" aria-label="{APP}'s Body screen, with a week of recovery colors, and its Habits screen, with the gentle alarm and caffeine">
       <div class="phone back"><img src="/assets/screen-body-light.jpg" alt="" width="552" height="1200" loading="lazy"></div>
-      <div class="phone front"><img src="/assets/screen-habits-light.jpg" alt="" width="552" height="1200" loading="lazy"></div>
+      <div class="phone front"><img src="/assets/screen-habits-build23.jpg" alt="" width="414" height="907" loading="lazy"></div>
     </div>
   </div>
 </section>
 <section class="day-band" id="without-a-watch">
   <div class="wrap day-grid">
     <div class="day-copy">
-      <span class="label">Without a watch</span>
-      <h2>No watch? Your iPhone is enough.</h2>
+      <span class="label">iPhone, with or without a watch</span>
+      <h2>An iPhone is all you need.</h2>
       <p class="lede">{APP} estimates your sleep from when your iPhone was still, and plans around your calendar.</p>
-      <h3>Build any habit.</h3><p>Choose one, or add your own. {APP} looks for a good time around your calendar, and you mark it done with a tap.</p>
+      <h3>Build the same habits.</h3><p>Choose one, or add your own. {APP} looks for a good time around your calendar, and you mark it done with a tap.</p>
       <h3>Say how rested you feel.</h3><p>One tap each morning: Rested, Okay or Worn out. Your answer and your sleep set how hard the day should be.</p>
       <h3>Check your energy as you go.</h3><p>After three meetings in a row, {APP} asks how your energy is, and can offer a two-minute reset or lighter tasks.</p>
-      <h3>Add a watch any time.</h3><p>Recovery and signs of stress need a watch, ring or band. When you start wearing one, those readings join in, and your history stays.</p>
+      <h3>Add an Apple Watch any time.</h3><p>It adds your overnight recovery and signs of stress as they happen. Your history stays.</p>
     </div>
     <div class="devices single" role="img" aria-label="Today without a watch: about 7 hours 20 minutes of sleep, estimated by the iPhone, the answer Rested, and what today is good for">
       <div class="phone front"><img src="/assets/screen-no-watch.jpg" alt="" width="417" height="911" loading="lazy"></div>
@@ -281,7 +284,7 @@ home = f"""<section class="sunrise">
   <div class="wrap">
     <div class="center stack"><span class="label">Built on research</span><h2>Every suggestion has a reason.</h2><p class="lede">The studies are linked here and in the app's Help.</p></div>
     <div class="grid research">{research}</div>
-    <details class="more"><summary>Four more reasons</summary><div class="grid research">{more_research}</div></details>
+    <details class="more"><summary>Five more reasons</summary><div class="grid research">{more_research}</div></details>
   </div>
 </section>
 <section class="panel">
@@ -297,16 +300,17 @@ home = f"""<section class="sunrise">
 <section>
   <div class="narrow">
     <div class="center stack faq-head"><h2>Questions</h2>{FEATHER}</div>
-    <details><summary>What do I need?</summary><p>An iPhone with iOS 18 or later. An Apple Watch gives you the most, including signs of stress as they happen. An Oura ring or Garmin watch works through Apple Health for sleep, heart rate and your plan, without heart rate variability or cardio fitness.</p></details>
+    <details><summary>What does {APP} do?</summary><p>{APP} helps you build good habits, for work and for life. Pick a habit, and it suggests a time that suits your energy and your calendar. It also finds good times for focused work and meetings. Nothing goes on your calendar until you say yes.</p></details>
+    <details><summary>What do I need?</summary><p>An iPhone with iOS 18 or later is all you need. An Apple Watch adds more, like signs of stress as they happen. An Oura ring or Garmin watch works through Apple Health for sleep, heart rate and your plan, without heart rate variability or cardio fitness.</p></details>
     <details><summary>Does it work without a watch?</summary><p>Yes. Your iPhone estimates your sleep, and you say how rested you feel. In a <a href="https://doi.org/10.1002/job.541">study of 99 workers</a>, feeling recovered in the morning went with a better day's work, so your answer helps set how hard the day is. Recovery and stress need a watch or ring, so they're hidden.</p></details>
     <details><summary>What does {APP} do that my watch doesn't?</summary><p>Your watch measures your body. {APP} sets those readings beside your calendar and plans your day from both: when to focus, when to meet, when to take a break and when to stop.</p></details>
     <details><summary>How does {APP} know my energy?</summary><p>It's an estimate. It starts each morning from your sleep and overnight readings. Hours awake, meetings, stress and moving use it up, and rest and naps top it up.</p></details>
     <details><summary>Will {APP} change my calendar?</summary><p>Only when you say yes. {APP} shows you every change first, and you choose which ones to make. It may suggest a better time for a meeting, and that waits for your yes, too. If you set the meeting up, your calendar tells the people invited.</p></details>
     <details><summary>What can other people see on my calendar?</summary><p>Only the name and time of each time slot, such as Good for focused work, if your calendar is shared with them. Nothing about your sleep, energy or stress goes on your calendar. Time slots are off until you turn them on.</p></details>
     <details><summary>Will my time slots change by themselves?</summary><p>No. Each morning, {APP} may suggest new times for that day, to match your energy. They wait in the app until you see the list and say yes. A time slot you move or delete yourself stays as you left it.</p></details>
-    <details><summary>Does {APP} need my contacts?</summary><p>No. You add people to a meeting in your own calendar. From the calendars you choose, {APP} keeps only how many people are invited, not who they are.</p></details>
+    <details><summary>Does {APP} need my contacts?</summary><p>No. You add people to a meeting in your own calendar. {APP} keeps only how many people are invited to a meeting, not who they are.</p></details>
     <details><summary>What about workouts?</summary><p>{APP} sizes and times a session to how you recovered, then opens the app made for it: runs in Gladmile, strength and Flow in Quiet Fitness, anything else in Apple's Workout app. The result comes back through Apple Health.</p></details>
-    <details><summary>Does it work with Outlook and Google Calendar?</summary><p>Yes. {APP} reads the calendars already on your iPhone, and can also connect a Microsoft 365 or Google calendar. You sign in on their own page, so {APP} never sees your password.</p></details>
+    <details><summary>Does it work with Outlook and Google Calendar?</summary><p>Yes. {APP} reads the calendars already on your iPhone, and can also connect a Microsoft 365 or Google account. With Google, it uses only your account's own calendar. You sign in on their own page, so {APP} never sees your password.</p></details>
     <details><summary>Where does my data go?</summary><p>Your readings stay on your iPhone and Apple Watch. What you log, your settings and each morning's color can go into your own iCloud Backup, and you can switch that off. Only the blocks and time slots you add go on your calendar, and they say nothing about your health.</p></details>
     <details><summary>Is this medical advice?</summary><p>No. {APP} is for everyday wellbeing. Its readings and plans are estimates and can be wrong. If you're worried about your health, talk to a doctor.</p></details>
     <details><summary>When can I get it?</summary><p>{when}</p></details>
@@ -345,7 +349,7 @@ support = page_head("Support", "We're glad to help.", "Write to us any time.") +
 not_found = page_head("Page not found", "This page isn't here.", 'The link may be old. <a href="/">Go to the home page</a>.')
 
 pages = {
-    "index.html": (f"{APP}: better habits, built into your day", f"{APP} reads your sleep, energy and calendar, then suggests a good time for focus, exercise, rest and habits of your own. For iPhone and Apple Watch.", home),
+    "index.html": (f"{APP}: better habits, built into your day", f"Build good habits for work and for life. {APP} suggests a time for each that suits your energy and your calendar. For iPhone, with or without an Apple Watch.", home),
     "privacy.html": (f"{APP}: Privacy policy", f"What {APP} reads, keeps and shares. No account, no server, no advertising.", legal_page("privacy-policy.md", "Privacy")),
     "terms.html": (f"{APP}: Terms", f"{APP} uses Apple's Standard End User License Agreement, with a few short terms. Made by {MAKER}.", legal_page("terms-of-use.md", "Terms")),
     "support.html": (f"{APP}: Support", f"Help with {APP}, and how to contact us.", support),
