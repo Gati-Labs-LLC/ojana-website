@@ -210,7 +210,7 @@ home = f"""<section class="sunrise">
       <h3>Find a time.</h3><p>Say what a meeting is for and how long it is. {APP} suggests up to three times that suit your energy, then opens a new event with the time filled in. You add the people.</p>
       <h3>Move what drains you.</h3><p>When a demanding meeting lands in your afternoon dip, {APP} suggests a better time and says why. A meeting moves only when you say yes.</p>
     </div>
-    <div class="devices single" role="img" aria-label="Your energy, on your calendar: a switch to add time slots, and Open, Blocks or Off for each kind">
+    <div class="devices single" role="img" aria-label="Your energy, on your calendar: a switch to add time slots, and whether each kind shows as free or busy">
       <div class="phone front"><img src="/assets/screen-calendar.jpg" alt="" width="552" height="1200" loading="lazy"></div>
     </div>
   </div>
@@ -228,14 +228,14 @@ home = f"""<section class="sunrise">
         <li><time>9:00</time><span class="dot walk"></span><div><b>Read, 20 minutes</b><span>A habit of your own, before bed</span></div></li>
       </ol>
     </div>
-    <div class="devices single" role="img" aria-label="Good times today: focused work 9:30 to 11:00 AM and meetings 3:00 to 5:00 PM, with the week ahead under them">
+    <div class="devices single" role="img" aria-label="One day in Plan: focused work suggested at 9:30 AM, and a budget review with a better time after the afternoon dip">
       <div class="phone front"><img src="/assets/screen-good-times.jpg" alt="" width="552" height="1200" loading="lazy"></div>
     </div>
   </div>
 </section>
 <section class="morning">
   <div class="wrap hero-grid">
-    <div class="devices" role="img" aria-label="{APP}'s Today and Plan screens: well recovered with 92% energy left, and a hummingbird on the line of the day's energy, with focused work and meetings under it">
+    <div class="devices" role="img" aria-label="{APP}'s Today screen, with a hummingbird on the line of the day's energy, last night's sleep and recovery, and the day's meetings and habits, and its Plan screen, with the week's meetings and a time for focused work">
       <div class="phone back"><img src="/assets/screen-plan-dark.jpg" alt="" width="552" height="1200"></div>
       <div class="phone front"><img src="/assets/screen-today-light.jpg" alt="" width="552" height="1200"></div>
     </div>
@@ -243,7 +243,7 @@ home = f"""<section class="sunrise">
       <span class="label">Every morning</span>
       <h2>A day that fits how you slept.</h2>
       <p class="lede">After a good night, {APP} makes the most of your best hours. After a rough one, it plans a lighter day.</p>
-      <div class="from">{FEATHER}<span><small>Today</small>You're well recovered. Focused work fits 9:30 to 11:00 AM. You'll have about 57% of your energy left when you stop at 6:15 PM.</span></div>
+      <div class="from">{FEATHER}<span><small>Today</small>Your day is set. Next is focused work at 9:30 AM.</span></div>
       <p class="lede">Your iPhone estimates your sleep. An Apple Watch adds your overnight recovery.</p>
     </div>
   </div>
@@ -258,9 +258,9 @@ home = f"""<section class="sunrise">
       <h3>A bedtime that fits tomorrow.</h3><p>It's counted back from tomorrow's first meeting and the sleep you need.</p>
       <h3>A gentle alarm.</h3><p>Pick the latest time to get up. Wear an Apple Watch to bed, and it wakes you if you stir in the 25 minutes before.</p>
     </div>
-    <div class="devices" role="img" aria-label="{APP}'s Body screen, with a week of recovery colors, and its Habits screen, with the gentle alarm and caffeine">
+    <div class="devices" role="img" aria-label="{APP}'s Body screen, with a week of recovery colors, and its Habits screen, with the gentle alarm, caffeine and sleep on time">
       <div class="phone back"><img src="/assets/screen-body-light.jpg" alt="" width="552" height="1200" loading="lazy"></div>
-      <div class="phone front"><img src="/assets/screen-habits-build23.jpg" alt="" width="414" height="907" loading="lazy"></div>
+      <div class="phone front"><img src="/assets/screen-habits-light.jpg" alt="" width="552" height="1200" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -275,8 +275,8 @@ home = f"""<section class="sunrise">
       <h3>Check your energy as you go.</h3><p>After three meetings in a row, {APP} asks how your energy is, and can offer a two-minute reset or lighter tasks.</p>
       <h3>Add an Apple Watch any time.</h3><p>It adds your overnight recovery and signs of stress as they happen. Your history stays.</p>
     </div>
-    <div class="devices single" role="img" aria-label="Today without a watch: about 7 hours 20 minutes of sleep, estimated by the iPhone, the answer Rested, and what today is good for">
-      <div class="phone front"><img src="/assets/screen-no-watch.jpg" alt="" width="417" height="911" loading="lazy"></div>
+    <div class="devices single" role="img" aria-label="Today without a watch: the question How rested do you feel, with Rested, Okay and Worn out, and about 7 hours 20 minutes of sleep, estimated by the iPhone">
+      <div class="phone front"><img src="/assets/screen-no-watch.jpg" alt="" width="552" height="1200" loading="lazy"></div>
     </div>
   </div>
 </section>
