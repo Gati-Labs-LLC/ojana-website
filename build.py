@@ -183,7 +183,7 @@ home = f"""<section class="sunrise">
         <ul>
           <li><b>Focused work in your best hours.</b><span>Time for one important task, when you're likely to think most clearly.</span></li>
           <li><b>Meetings at a better time.</b><span>{APP} finds a good time for a new one, and suggests a better time for one that drains you.</span></li>
-          <li><b>Short breaks.</b><span>A walk, a glass of water or a two-minute reset between the hard parts.</span></li>
+          <li><b>Short breaks.</b><span>A walk, a two-minute reset or a glass of water, logged in one tap.</span></li>
           <li><b>A time to stop.</b><span>So your evening is yours.</span></li>
         </ul>
       </div>
@@ -231,7 +231,7 @@ home = f"""<section class="sunrise">
       <h3>Find a time.</h3><p>Say what a meeting is for and how long it is. {APP} suggests up to three times that suit your energy, then opens a new event with the time filled in. You add the people.</p>
       <h3>Move what drains you.</h3><p>When a demanding meeting lands in your afternoon dip, {APP} suggests a better time and says why. A meeting moves only when you say yes.</p>
     </div>
-    <div class="devices single" role="img" aria-label="Your energy, on your calendar: a switch to add time slots, and whether each kind shows as free or busy">
+    <div class="devices single" role="img" aria-label="Add to your calendar? One hour of focused work, shown as busy, with Add to calendar and Not now">
       <div class="phone front"><img src="/assets/screen-calendar.jpg" alt="" width="552" height="1200" loading="lazy"></div>
     </div>
   </div>
@@ -244,19 +244,19 @@ home = f"""<section class="sunrise">
       <p class="lede">Your day, hour by hour. Tap any part to see why it's there.</p>
       <ol class="day-list">
         <li><time>9:30</time><span class="dot deep"></span><div><b>Focused work, 90 minutes</b><span>In your best hours</span></div></li>
-        <li><time>1:30</time><span class="dot walk"></span><div><b>Walk, 10 minutes</b><span>In your afternoon dip, for 3 energy points</span></div></li>
+        <li><time>11:50</time><span class="dot walk"></span><div><b>Walk, 15 minutes</b><span>One of your habits, for 3 energy points</span></div></li>
         <li><time>6:15</time><span class="dot stop"></span><div><b>Stop work</b><span>So your mind has time to switch off</span></div></li>
         <li><time>9:00</time><span class="dot walk"></span><div><b>Read, 20 minutes</b><span>Before bed, for 2 energy points</span></div></li>
       </ol>
     </div>
-    <div class="devices single" role="img" aria-label="One day in Plan: focused work suggested at 9:30 AM, and a budget review with a better time after the afternoon dip">
+    <div class="devices single" role="img" aria-label="One day in Plan, hour by hour: focused work suggested at 9:30 AM, a 15-minute walk for 3 energy points, and a better time for a budget review">
       <div class="phone front"><img src="/assets/screen-good-times.jpg" alt="" width="552" height="1200" loading="lazy"></div>
     </div>
   </div>
 </section>
 <section class="morning">
   <div class="wrap hero-grid">
-    <div class="devices" role="img" aria-label="{APP}'s Today screen, with a hummingbird on the line of the day's energy, last night's sleep and recovery, and the day's meetings and habits, and its Plan screen, with the week's meetings and a time for focused work">
+    <div class="devices" role="img" aria-label="{APP}'s Today screen, with a hummingbird on the line of the day's energy, last night's sleep and recovery, and the day's meetings and habits, and its Plan screen, with the week's meetings and tomorrow's meetings and habits">
       <div class="phone back"><img src="/assets/screen-plan-dark.jpg" alt="" width="552" height="1200"></div>
       <div class="phone front"><img src="/assets/screen-today-light.jpg" alt="" width="552" height="1200"></div>
     </div>
@@ -277,9 +277,9 @@ home = f"""<section class="sunrise">
       <p class="lede">The evening shapes how you'll show up in the morning.</p>
       <h3>A last coffee time.</h3><p>Log a drink in a tap. {APP} shows about how much caffeine is still in your system, and when to have your last coffee.</p>
       <h3>A bedtime that fits tomorrow.</h3><p>It's counted back from tomorrow's first meeting and the sleep you need.</p>
-      <h3>A gentle alarm.</h3><p>Pick the latest time to get up. Wear an Apple Watch to bed, and it wakes you if you stir in the 25 minutes before.</p>
+      <h3>A gentle alarm.</h3><p>Your iPhone rings softly, then gets louder. Wear an Apple Watch to bed, and it wakes you if you stir in the 25 minutes before.</p>
     </div>
-    <div class="devices" role="img" aria-label="{APP}'s Body screen, with a week of recovery colors, and its Habits screen, with the gentle alarm, caffeine and sleep on time">
+    <div class="devices" role="img" aria-label="{APP}'s Body screen, with a week of recovery colors, and its Habits screen, with sleep on time, caffeine and exercise, each with its last seven days">
       <div class="phone back"><img src="/assets/screen-body-light.jpg" alt="" width="552" height="1200" loading="lazy"></div>
       <div class="phone front"><img src="/assets/screen-habits-light.jpg" alt="" width="552" height="1200" loading="lazy"></div>
     </div>
@@ -328,7 +328,7 @@ home = f"""<section class="sunrise">
     <details><summary>How does {APP} know my energy?</summary><p>It's an estimate, in points out of 100. It starts each morning from your sleep, and from your overnight readings if you wear a watch or ring. Hours awake, meetings and stress use it up. Good habits, naps and body scans add to it.</p></details>
     <details><summary>How do energy points work?</summary><p>Good habits add energy points, such as 5 for a workout, 3 for a walk and 1 for a short break. You can add up to 15 a day, and you never lose points for missing a habit. Energy boosts are here to encourage you. They aren't a measurement, and the values are {APP}'s own choice.</p></details>
     <details><summary>Will {APP} change my calendar?</summary><p>Only when you say yes. {APP} shows you every change first, and you choose which ones to make. It may suggest a better time for a meeting, and that waits for your yes, too. If you set the meeting up, your calendar tells the people invited.</p></details>
-    <details><summary>What can other people see on my calendar?</summary><p>Only the name and time of each time slot, such as Good for focused work, if your calendar is shared with them. Nothing about your sleep, energy or stress goes on your calendar. Time slots are off until you turn them on.</p></details>
+    <details><summary>What can other people see on my calendar?</summary><p>You choose: the name and time, only that you're busy, or that you're free. Names can be hidden only on a Google or Outlook calendar you connect. Nothing about your sleep, energy or stress goes on your calendar. Time slots are off until you turn them on.</p></details>
     <details><summary>Will my time slots change by themselves?</summary><p>No. Each morning, {APP} may suggest new times for that day, to match your energy. They wait in the app until you see the list and say yes. A time slot you move or delete yourself stays as you left it.</p></details>
     <details><summary>Does {APP} need my contacts?</summary><p>No. You add people to a meeting in your own calendar. {APP} keeps only how many people are invited to a meeting, not who they are.</p></details>
     <details><summary>What about workouts?</summary><p>{APP} sizes and times a session to how you recovered, then opens the app made for it: runs in Gladmile, strength and Flow in Quiet Fitness, anything else in Apple's Workout app. The result comes back through Apple Health.</p></details>
