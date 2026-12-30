@@ -2,7 +2,7 @@
 
 privacy.html and terms.html come from legal/privacy-policy.md and legal/terms-of-use.md, which are copies of
 Legal/ in the app's repository (the words inside the app, from OjanaCore/Legal.swift). When those change in the
-app, copy them here and run:
+app, copy them here and run (consumer-health-data.md lives only here):
 
     python3 build.py
 
@@ -74,7 +74,7 @@ def page(filename, title, description, body):
       </div>
       <div>
         <h3>{APP}</h3>
-        <ul><li><a href="/privacy.html">Privacy policy</a> · <a href="/terms.html">Terms</a></li><li><a href="/privacy.html#consumer-health-data">Consumer health data</a></li><li>Made by <a href="https://gati-labs.com">{MAKER}</a></li></ul>
+        <ul><li><a href="/privacy.html">Privacy policy</a> · <a href="/terms.html">Terms</a></li><li><a href="/consumer-health-data.html">Consumer health data</a></li><li>Made by <a href="https://gati-labs.com">{MAKER}</a></li></ul>
       </div>
     </div>
     <div class="legal">
@@ -345,6 +345,7 @@ pages = {
     "index.html": (f"{APP}: excel at work, thrive in life", f"{APP} finds your best hours for deep work and meetings, and makes room for exercise, recovery and sleep. For iPhone and Apple Watch.", home),
     "privacy.html": (f"{APP}: Privacy policy", f"What {APP} reads, keeps and shares. No account, no server, no advertising.", legal_page("privacy-policy.md", "Privacy")),
     "terms.html": (f"{APP}: Terms", f"{APP} uses Apple's Standard End User License Agreement, with a few short terms. Made by {MAKER}.", legal_page("terms-of-use.md", "Terms")),
+    "consumer-health-data.html": (f"{APP}: Consumer health data", f"What {APP} does with health information, for US state consumer health data laws.", legal_page("consumer-health-data.md", "Privacy")),
     "support.html": (f"{APP}: Support", f"Help with {APP}, and how to contact us.", support),
     "404.html": (f"{APP}: Page not found", f"This page isn't on {DOMAIN}.", not_found),
 }
