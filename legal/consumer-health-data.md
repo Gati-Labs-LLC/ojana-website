@@ -1,6 +1,6 @@
 # Ojana: Consumer health data
 
-_Effective December 30, 2026_
+_Effective December 31, 2026_
 
 Some US state laws, such as Washington's My Health My Data Act, call information about your health consumer health data. This page says what that means for Ojana. It's kept apart from the full privacy policy because Washington asks for that.
 
@@ -14,7 +14,7 @@ Apple Health, with your permission; your Apple Watch, if you use one; and what y
 
 ## What we receive
 
-Nothing automatically. Ojana has no account and no server, so this information stays on your devices, and in your own iCloud Backup if you leave Include in iCloud Backup on, which covers what you enter and each morning's color, but not your Apple Health readings. If you email us, we receive only what you write. Send feedback adds nothing about your health.
+Nothing automatically. Ojana has no account and no server, so this information stays on your devices, and in your own iCloud Backup if you leave Include in iCloud Backup on, which covers what you enter, each morning's color and what gave you energy points, such as a workout, but not your Apple Health readings. If you email us, we receive only what you write. Send feedback adds nothing about your health.
 
 ## Who we share it with
 
