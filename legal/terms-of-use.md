@@ -1,6 +1,6 @@
 # Ojana: Terms of use
 
-_Effective December 26, 2026. Version ojana-2026-12-26e-eula._
+_Effective December 27, 2026. Version ojana-2026-12-27c-eula._
 
 ## Apple’s license
 
@@ -8,7 +8,7 @@ Ojana is licensed to you under Apple’s Standard License Agreement for apps (ht
 
 ## Not medical advice
 
-Ojana is for general wellbeing and information only. It isn’t a medical device and doesn’t give medical advice, diagnosis or treatment. Its readings, states and plans are estimates, and can be wrong. Talk to your doctor before you start a new exercise program or if you’re worried about your health, and stop if something feels wrong. You use Ojana at your own risk. Don’t use it in an emergency: call your local emergency number, such as 911 in the US. If you’re in crisis in the US, call or text 988.
+Ojana is for general wellbeing and information only. It isn’t a medical device and doesn’t give medical advice, diagnosis or treatment. Its readings, states, plans and energy points are estimates, and can be wrong. Energy points are there to encourage you. They aren’t a measurement of your health. Talk to your doctor before you start a new exercise program or if you’re worried about your health, and stop if something feels wrong. You use Ojana at your own risk. Don’t use it in an emergency: call your local emergency number, such as 911 in the US. If you’re in crisis in the US, call or text 988.
 
 ## Age
 
