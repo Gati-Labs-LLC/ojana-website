@@ -231,7 +231,7 @@ home = f"""<section class="sunrise">
       <h3>Find a time.</h3><p>Say what a meeting is for and how long it is. {APP} suggests up to three times that suit your energy, then opens a new event with the time filled in. You add the people.</p>
       <h3>Move what drains you.</h3><p>When a demanding meeting lands in your afternoon dip, {APP} suggests a better time and says why. A meeting moves only when you say yes.</p>
     </div>
-    <div class="devices single" role="img" aria-label="Add to your calendar? One hour of focused work, shown as busy, with Add to calendar and Not now">
+    <div class="devices single" role="img" aria-label="Add to your calendar? A list with focused work, a walk and a run, each with a checkbox and shown as busy, then Add 3 to calendar and Not now">
       <div class="phone front"><img src="/assets/screen-calendar.jpg" alt="" width="552" height="1200" loading="lazy"></div>
     </div>
   </div>
@@ -256,7 +256,7 @@ home = f"""<section class="sunrise">
 </section>
 <section class="morning">
   <div class="wrap hero-grid">
-    <div class="devices" role="img" aria-label="{APP}'s Today screen, with a hummingbird on the line of the day's energy, the day's meetings and habits with their energy points, and what comes next, and its Plan screen, with the week's meetings and tomorrow's meetings and habits">
+    <div class="devices" role="img" aria-label="{APP}'s Today screen, with a hummingbird on the line of the day's energy, the day's meetings and habits with their energy points, and three ideas for today, starting with a walk outside, and its Plan screen, with the week's meetings and tomorrow's meetings and habits">
       <div class="phone back"><img src="/assets/screen-plan-dark.jpg" alt="" width="552" height="1200"></div>
       <div class="phone front"><img src="/assets/screen-today-light.jpg" alt="" width="552" height="1200"></div>
     </div>
@@ -264,7 +264,7 @@ home = f"""<section class="sunrise">
       <span class="label">Every morning</span>
       <h2>A day that fits how you slept.</h2>
       <p class="lede">{APP} has a few ideas for your day, the best one first. Take the ones you like. After a rough night, it suggests a lighter day.</p>
-      <div class="from">{FEATHER}<span><small>Today</small>How about a walk at 11:50 AM? Your calendar is free then.</span></div>
+      <div class="from">{FEATHER}<span><small>Today</small>You're free until 11:10 AM. Want to take a walk outside?</span></div>
       <p class="lede">Your iPhone estimates your sleep. An Apple Watch adds your overnight recovery.</p>
     </div>
   </div>
@@ -296,7 +296,7 @@ home = f"""<section class="sunrise">
       <h3>Check your energy as you go.</h3><p>After three meetings in a row, {APP} asks how your energy is, and can offer a two-minute reset or lighter tasks.</p>
       <h3>Add an Apple Watch any time.</h3><p>It adds your overnight recovery and signs of stress as they happen. Your history stays.</p>
     </div>
-    <div class="devices single" role="img" aria-label="Today without a watch: the day's estimated energy, and the question How's your energy, after three meetings in a row, with Good, Okay and Drained">
+    <div class="devices single" role="img" aria-label="Today without a watch: the day's estimated energy, and the question How rested do you feel, with Rested, Okay and Worn out">
       <div class="phone front"><img src="/assets/screen-no-watch.jpg" alt="" width="552" height="1200" loading="lazy"></div>
     </div>
   </div>
