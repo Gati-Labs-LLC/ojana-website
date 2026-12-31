@@ -18,7 +18,7 @@ DOMAIN = "ojana.app"
 MAKER = "Gati Labs LLC"
 EMAIL = "hello@ojana.app"  # questions, privacy requests and the beta (Brand.contactEmail in the app)
 FEEDBACK = "feedback@ojana.app"  # ideas and problems (Brand.feedbackEmail in the app)
-BETA = ""  # TestFlight public link once there is one; empty shows "Coming soon" instead of Join the beta
+BETA = "https://testflight.apple.com/join/tCHFGFHr"  # TestFlight public link once there is one; empty shows "Coming soon" instead of Join the beta
 
 root = pathlib.Path(__file__).resolve().parent
 # The stylesheet link carries a short fingerprint of style.css, so a browser never shows a new page with an old, cached stylesheet.
