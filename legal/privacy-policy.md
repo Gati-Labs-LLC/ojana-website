@@ -1,6 +1,6 @@
 # Ojana: Privacy policy
 
-_Effective December 27, 2026_
+_Effective December 31, 2026_
 
 ## In short
 
@@ -105,7 +105,7 @@ Some US state laws, such as Washington’s My Health My Data Act and Nevada’s 
 
 ## Ages
 
-Ojana is for adults, 18 and up. It isn’t meant for children, and we don’t knowingly collect information from them. If you think a child has emailed us, write to us and we’ll delete it.
+Ojana is for adults, 18 and up. It isn’t meant for children, and we don’t knowingly collect information from them. Where a law requires it, Ojana asks Apple, when you open it, whether you’re 18 or older. Apple tells it only that, never your birthday. The answer stays on your iPhone and Apple Watch and is used for nothing else. If you’re under 18, Ojana keeps a note of that there, never in a backup, and stays closed. If you think a child has emailed us, write to us and we’ll delete it.
 
 ## Security
 

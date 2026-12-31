@@ -1,6 +1,6 @@
 # Ojana: Terms of use
 
-_Effective December 27, 2026. Version ojana-2026-12-27c-eula._
+_Effective December 31, 2026. Version ojana-2026-12-31-eula._
 
 ## Apple’s license
 
